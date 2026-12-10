@@ -849,5 +849,21 @@
     "summary": "A fast track for the absolute beginner. No formulas to memorise. No jargon for its own sake. Just the structure of the contract, the way it decays, and the shape of its payoff.",
     "status": "published",
     "special": "guide"
+  },
+  {
+    "path": "announcements/weekly-insights-changed-to-biweekly-insights.html",
+    "category": "announcements",
+    "title": "Change in Publication Frequency: Weekly to Biweekly Insights",
+    "indexTitle": "Change in Publication Frequency: Weekly to Biweekly Insights",
+    "summary": "Delta S Research will transition from weekly to biweekly market insights to better align with evolving market conditions and operational priorities while maintaining the quality of its research.",
+    "date": "",
+    "tags": [],
+    "status": "published",
+    "order": 1,
+    "pinned": false,
+    "number": 1,
+    "publishedAt": "",
+    "publicationDate": "2026-12-01",
+    "updatedAt": ""
   }
 ]

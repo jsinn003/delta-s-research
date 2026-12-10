@@ -27,5 +27,7 @@
       "name": "April 2026"
     }
   ],
-  "announcementNumbers": {}
+  "announcementNumbers": {
+    "announcements/weekly-insights-changed-to-biweekly-insights.html": 1
+  }
 }
