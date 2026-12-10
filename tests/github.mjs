@@ -3,7 +3,24 @@ import {createGitHub,editorSource,validateFiles} from '../admin/github.mjs';
 const hash=n=>n.toString(16).padStart(40,'0');
 const base=hash(1), oldTree=hash(2), tree=hash(3), commitHash=hash(4);
 const secret='dummy-token-for-mock-only';
-const branch='mock-release';
+import {productionConfig} from '../admin/production-config.mjs';
+const branch=productionConfig.branch;
+assert.equal(branch,'main');
+assert.equal(productionConfig.repository,'jsinn003/delta-s-research');
+assert.equal(productionConfig.origin,'https://deltasresearch.com');
+assert.equal(productionConfig.enabled,false);
+const originalFetch=globalThis.fetch;
+globalThis.location=new URL(productionConfig.origin+'/admin/');
+globalThis.fetch=()=>assert.fail('Locked production authentication must not send a request.');
+try {
+  const {openProduction,production,productionMode}=await import('../admin/production.mjs');
+  assert.equal(productionMode,true);
+  await assert.rejects(openProduction(secret),/authentication is locked/i);
+  assert.throws(production,/sign in/i);
+} finally {
+  delete globalThis.location;
+  globalThis.fetch=originalFetch;
+}
 const path='research/mock.html';
 const repo='/repos/jsinn003/delta-s-research';
 function mock(behavior={}) {

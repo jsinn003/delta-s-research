@@ -3,5 +3,5 @@ export const productionConfig=Object.freeze({
   enabled:false,
   origin:'https://deltasresearch.com',
   repository:'jsinn003/delta-s-research',
-  branch:''
+  branch:'main'
 });
