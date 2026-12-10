@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Announcements — Delta S Research</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;1,14..32,300&display=swap');
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --black: #000000;
+    --white: #FFFFFF;
+    --grey: #E0E0E0;
+    --mid: #BBBBBB;
+    --dim: #AAAAAA;
+    --faint: #777777;
+    --rule: rgba(255,255,255,0.06);
+    --font: 'Inter', -apple-system, 'Helvetica Neue', Helvetica, sans-serif;
+  }
+
+  html { font-size: 16px; background: var(--black); }
+  body {
+    font-family: var(--font); font-weight: 300;
+    color: var(--white); background: var(--black);
+    letter-spacing: 0.035em; line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+  ::selection { background: rgba(255,255,255,0.1); color: var(--white); }
+
+  /* ═══ NAV ═══ */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0 52px; height: 64px;
+    background: rgba(0,0,0,0.82);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .nav-wordmark {
+    font-size: 13px; font-weight: 400; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--white); text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 40px; list-style: none; }
+  .nav-links a {
+    font-size: 11px; font-weight: 300; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--dim);
+    text-decoration: none; transition: color 0.35s ease; position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 1px; background: var(--dim); transition: width 0.35s ease;
+  }
+  .nav-links a:hover { color: var(--grey); }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* ═══ PAGE ═══ */
+  .page-wrap {
+    padding-top: 64px; min-height: 100vh;
+  }
+
+  .page-header {
+    padding: 100px 52px 80px;
+    max-width: 1120px; margin: 0 auto;
+    border-bottom: 1px solid var(--rule);
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 11px; font-weight: 300; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--faint);
+    text-decoration: none; transition: color 0.35s ease;
+    margin-bottom: 56px;
+  }
+  .back-link:hover { color: var(--grey); }
+  .back-arrow { font-size: 13px; transition: transform 0.35s ease; }
+  .back-link:hover .back-arrow { transform: translateX(-3px); }
+
+  .page-title {
+    font-size: clamp(32px, 5vw, 64px); font-weight: 300;
+    letter-spacing: 0.04em; color: var(--white);
+    margin-bottom: 16px;
+  }
+  .page-subtitle {
+    font-size: 13px; font-weight: 300; color: var(--dim);
+    letter-spacing: 0.1em;
+  }
+
+  /* ═══ SEARCH ═══ */
+  .search-wrap {
+    max-width: 720px; margin: 0 auto;
+    padding: 52px 52px 0;
+  }
+  .search-field {
+    width: 100%; background: none;
+    border: none; border-bottom: 1px solid var(--rule);
+    color: var(--grey); font-family: var(--font);
+    font-size: 14px; font-weight: 300; letter-spacing: 0.05em;
+    padding: 14px 0; outline: none;
+    transition: border-color 0.35s ease;
+  }
+  .search-field::placeholder { color: var(--faint); letter-spacing: 0.1em; }
+  .search-field:focus { border-color: rgba(255,255,255,0.18); }
+  .search-count {
+    font-size: 11px; font-weight: 300; letter-spacing: 0.1em;
+    color: var(--faint); margin-top: 14px;
+    min-height: 18px;
+  }
+
+  /* ═══ ARTICLE LIST ═══ */
+  .article-section {
+    max-width: 720px; margin: 0 auto;
+    padding: 40px 52px 120px;
+  }
+  .article-row {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 28px 0; border-bottom: 1px solid var(--rule);
+    text-decoration: none; color: inherit; transition: opacity 0.3s ease; cursor: pointer;
+  }
+  .article-row:first-child { border-top: 1px solid var(--rule); }
+  .article-row:hover { opacity: 0.55; }
+  .article-name {
+    font-size: 15px; font-weight: 300; color: var(--grey);
+    letter-spacing: 0.02em; line-height: 1.45;
+  }
+  .article-date {
+    font-size: 11px; font-weight: 300; color: var(--faint);
+    letter-spacing: 0.08em; white-space: nowrap; margin-left: 32px;
+    font-variant-numeric: tabular-nums;
+  }
+  .article-row.hidden { display: none; }
+
+  .no-results {
+    padding: 48px 0;
+    font-size: 13px; font-weight: 300; color: var(--faint);
+    letter-spacing: 0.1em; display: none;
+  }
+
+  /* ═══ FOOTER ═══ */
+  footer {
+    padding: 72px 52px 56px; text-align: center;
+    border-top: 1px solid var(--rule);
+  }
+  .footer-mark {
+    font-size: 10px; font-weight: 400; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--faint);
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 24px; }
+    .nav-links { gap: 20px; }
+    .nav-links a { font-size: 10px; }
+    .page-header { padding: 80px 24px 56px; }
+    .search-wrap { padding: 40px 24px 0; }
+    .article-section { padding: 32px 24px 80px; }
+    .article-row { flex-direction: column; gap: 6px; }
+    .article-date { margin-left: 0; }
+  }
+</style>
+<link rel="stylesheet" href="../assets/site-responsive.css">
+<script defer src="../assets/site-nav.js"></script>
+<!-- brand-icons -->
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+<!-- /brand-icons -->
+<link rel="stylesheet" href="../assets/public-organization.css">
+</head>
+<body>
+<nav>
+  <a class="nav-wordmark" href="../index.html">Delta S Research</a>
+  <ul class="nav-links">
+    <li><a href="../index.html#philosophy">Philosophy</a></li>
+    <li><a href="../index.html#methodology">Methodology</a></li>
+    <li><a href="../research.html">Research</a></li>
+    <li><a href="../market-insights.html">Weekly Insights</a></li>
+    <li><a href="../education.html">Education</a></li>
+    <li><a href="../index.html#about">About</a></li>
+    <li><a href="../index.html#contact">Contact</a></li>
+    <li><a href="./" aria-current="page" class="active">Announcements</a></li>
+  </ul>
+</nav>
+<header class="page-header notice-index-header"><div class="page-label">Delta S Research</div><h1 class="page-title">Announcements</h1></header>
+<main class="notice-archive">
+<!-- cms:announcements --><p class="cms-empty">No company announcements have been published.</p><!-- /cms:announcements -->
+</main>
+<footer><span class="footer-mark">© Delta S Research</span></footer>
+</body>
+</html>

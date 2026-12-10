@@ -1,0 +1,853 @@
+[
+  {
+    "path": "research/are_financial_markets_efficient.html",
+    "category": "research",
+    "title": "Are Financial Markets Efficient? A Discussion of the Efficient Markets Hypothesis (EMH)",
+    "indexTitle": "Are Financial Markets Efficient? A Discussion of the Efficient Markets Hypothesis (EMH)",
+    "date": "2026-04",
+    "order": 1,
+    "tags": [],
+    "summary": "Market efficiency is a maintained outcome, not a given. While the Efficient Markets Hypothesis assumes fully informed prices, Sanford J. Grossman and Joseph Stiglitz show that some mispricing must exist to sustain it. In practice, limits to arbitrage and funding cause efficiency to fluctuate, especially during stress events like the Long-Term Capital Management collapse.",
+    "status": "published",
+    "note": ""
+  },
+  {
+    "path": "research/why-risk-is-not-volatility.html",
+    "category": "research",
+    "title": "Why Risk Is Not Volatility",
+    "indexTitle": "Why Risk Is Not Volatility",
+    "date": "2026-04",
+    "order": 2,
+    "tags": [],
+    "summary": "Volatility describes the extent of price fluctuations, while risk concerns whether those fluctuations can be endured. Risk depends on how price movements combine with constraints such as leverage, liquidity, and funding, which can force liquidation before any possible recovery. Thus, low volatility should not be mistaken for safety; what matters is whether the system supporting the position can withstand stress.",
+    "status": "published",
+    "note": ""
+  },
+  {
+    "path": "research/ai-efficiency-and-the-illusion-of-stability.html",
+    "category": "research",
+    "title": "AI, Efficiency, and the Illusion of Stability",
+    "indexTitle": "AI, Efficiency, and the Illusion of Stability",
+    "date": "2026-04",
+    "order": 3,
+    "tags": [],
+    "summary": "Artificial intelligence is being sold as a stabilizing force in financial markets. Faster processing, better risk detection, improved execution. All true. But incomplete. AI does not remove risk. It reshapes it. And in doing so, it pushes the system toward a familiar outcome: stability in normal times, fragility in stress.",
+    "status": "published",
+    "note": ""
+  },
+  {
+    "path": "insights/market-recap-20260824.html",
+    "category": "insights",
+    "title": "Weekly Market Recap | Aug 24 - Aug 28, 2026: Proof of Demand, Price of Policy",
+    "indexTitle": "Weekly Market Recap | Aug 24 - Aug 28, 2026: Proof of Demand, Price of Policy",
+    "date": "2026-08-24",
+    "order": 1,
+    "tags": [
+      "Volatility",
+      "Dollar",
+      "Fed"
+    ],
+    "summary": "",
+    "status": "published",
+    "note": "",
+    "groupId": "2026-08"
+  },
+  {
+    "path": "insights/market-recap-20260817.html",
+    "category": "insights",
+    "title": "Weekly Market Recap | August 17 - August 21, 2026: Risk allocation: long-end pressure, retail selectivity, hard-asset demand",
+    "indexTitle": "Weekly Market Recap | August 17 - August 21, 2026: Risk allocation: long-end pressure, retail selectivity, hard-asset demand",
+    "date": "2026-08-17",
+    "order": 2,
+    "tags": [
+      "Volatility",
+      "Equities",
+      "Options"
+    ],
+    "summary": "",
+    "status": "published",
+    "note": "",
+    "groupId": "2026-08"
+  },
+  {
+    "path": "insights/market-recap-20260810.html",
+    "category": "insights",
+    "title": "Weekly Market Recap | Aug 10 - Aug 14, 2026: Disinflation Meets a Firmer Oil Tail: Policy Relief, Optical Scale, Long-End Resistance",
+    "indexTitle": "Weekly Market Recap | Aug 10 - Aug 14, 2026: Disinflation Meets a Firmer Oil Tail: Policy Relief, Optical Scale, Long-End Resistance",
+    "date": "2026-08-10",
+    "order": 3,
+    "tags": [
+      "Volatility",
+      "Liquidity",
+      "Options"
+    ],
+    "summary": "",
+    "status": "published",
+    "note": "",
+    "groupId": "2026-08"
+  },
+  {
+    "path": "insights/market-recap-20260803.html",
+    "category": "insights",
+    "title": "Weekly Market Recap | Aug 3 - Aug 7, 2026: Rate Relief Meets a Higher Earnings Bar: Jobs Repricing, AI Dispersion, Oil Normalization",
+    "indexTitle": "Weekly Market Recap | Aug 3 - Aug 7, 2026: Rate Relief Meets a Higher Earnings Bar: Jobs Repricing, AI Dispersion, Oil Normalization",
+    "date": "2026-08-03",
+    "order": 4,
+    "tags": [
+      "Equities",
+      "Options",
+      "Dollar"
+    ],
+    "summary": "",
+    "status": "published",
+    "note": "",
+    "groupId": "2026-08"
+  },
+  {
+    "path": "insights/market-recap-20260727.html",
+    "category": "insights",
+    "title": "Weekly Market Recap | July 27 - July 31, 2026: AI capex accountability: cash conversion, event dispersion, long-end repricing",
+    "indexTitle": "Weekly Market Recap | July 27 - July 31, 2026: AI capex accountability: cash conversion, event dispersion, long-end repricing",
+    "date": "2026-07-27",
+    "order": 5,
+    "tags": [
+      "Volatility",
+      "Dollar",
+      "Fed"
+    ],
+    "summary": "",
+    "status": "published",
+    "note": "",
+    "groupId": "2026-08"
+  },
+  {
+    "path": "insights/market-recap-20260720.html",
+    "category": "insights",
+    "title": "Weekly Market Recap | July 20 - July 24, 2026: Earnings Dispersion: Tesla Drops, Semis Rebound, Crude Advances",
+    "indexTitle": "Weekly Market Recap | July 20 - July 24, 2026: Earnings Dispersion: Tesla Drops, Semis Rebound, Crude Advances",
+    "date": "2026-07-20",
+    "order": 6,
+    "tags": [
+      "Volatility",
+      "Equities",
+      "Options"
+    ],
+    "summary": "",
+    "status": "published",
+    "note": "",
+    "groupId": "2026-07"
+  },
+  {
+    "path": "insights/market-recap-20260713.html",
+    "category": "insights",
+    "title": "Weekly Market Recap | July 13 - July 17, 2026: Capex hangover",
+    "indexTitle": "Weekly Market Recap | July 13 - July 17, 2026: Capex hangover",
+    "date": "2026-07-13",
+    "order": 7,
+    "tags": [
+      "Equities",
+      "Liquidity",
+      "Options"
+    ],
+    "summary": "",
+    "status": "published",
+    "note": "",
+    "groupId": "2026-07"
+  },
+  {
+    "path": "insights/market-recap-20260706.html",
+    "category": "insights",
+    "title": "Weekly Market Recap | July 6 - July 10, 2026: Narrow leadership. META owns the tape. Chips whipsawed. Iran ceasefire cracks. VIX drifts to 15.",
+    "indexTitle": "Weekly Market Recap | July 6 - July 10, 2026: Narrow leadership. META owns the tape. Chips whipsawed. Iran ceasefire cracks. VIX drifts to 15.",
+    "date": "2026-07-06",
+    "order": 8,
+    "tags": [
+      "Volatility",
+      "Equities",
+      "Options"
+    ],
+    "summary": "The dollar's reserve status is not a passive condition. It is actively maintained — through military posture, debt absorption, and the quiet suppression of competing settlement mechanisms. We examine what that maintenance costs, and what happens when the bill comes due.",
+    "status": "published",
+    "note": "",
+    "groupId": "2026-07"
+  },
+  {
+    "path": "insights/market-recap-20260629.html",
+    "category": "insights",
+    "title": "Weekly Market Recap | June 29 - July 2, 2026: Dow ATH. Chips Crash. Quarter-End Rebalance Runs the Tape.",
+    "indexTitle": "Weekly Market Recap | June 29 - July 2, 2026: Dow ATH. Chips Crash. Quarter-End Rebalance Runs the Tape.",
+    "date": "2026-06-29",
+    "order": 9,
+    "tags": [
+      "Volatility",
+      "Liquidity",
+      "Fed"
+    ],
+    "summary": "",
+    "status": "published",
+    "note": "",
+    "groupId": "2026-07"
+  },
+  {
+    "path": "insights/market-recap-20260622.html",
+    "category": "insights",
+    "title": "Weekly Market Recap | June 22 - June 26, 2026: Stealth liquidity, no shelter. Tech split in two. The dispersion regime arrived.",
+    "indexTitle": "Weekly Market Recap | June 22 - June 26, 2026: Stealth liquidity, no shelter. Tech split in two. The dispersion regime arrived.",
+    "date": "2026-06-22",
+    "order": 10,
+    "tags": [
+      "Volatility",
+      "Options"
+    ],
+    "summary": "",
+    "status": "published",
+    "note": "",
+    "groupId": "2026-06"
+  },
+  {
+    "path": "insights/market-recap-20260615.html",
+    "category": "insights",
+    "title": "Weekly Market Recap | June 15 - June 18, 2026: Hawkish Warsh; Iran Deal; Oil Cracked.",
+    "indexTitle": "Weekly Market Recap | June 15 - June 18, 2026: Hawkish Warsh; Iran Deal; Oil Cracked.",
+    "date": "2026-06-15",
+    "order": 11,
+    "tags": [
+      "Options",
+      "Fed"
+    ],
+    "summary": "",
+    "status": "published",
+    "note": "",
+    "groupId": "2026-06"
+  },
+  {
+    "path": "insights/market-recap-20260608.html",
+    "category": "insights",
+    "title": "Weekly Market Recap | June 8 - June 12, 2026: V-Shape Week; Chips Lead; FOMC Sets Up Hot.",
+    "indexTitle": "Weekly Market Recap | June 8 - June 12, 2026: V-Shape Week; Chips Lead; FOMC Sets Up Hot.",
+    "date": "2026-06-08",
+    "order": 12,
+    "tags": [
+      "Volatility",
+      "Options",
+      "Fed"
+    ],
+    "summary": "",
+    "status": "published",
+    "note": "",
+    "groupId": "2026-06"
+  },
+  {
+    "path": "insights/market-recap-20260601.html",
+    "category": "insights",
+    "title": "Weekly Market Recap | June 1 - June 5, 2026: The Streak Breaks. NFP Reprices Cuts. Vol Surface Wakes Up",
+    "indexTitle": "Weekly Market Recap | June 1 - June 5, 2026: The Streak Breaks. NFP Reprices Cuts. Vol Surface Wakes Up.",
+    "date": "2026-06-01",
+    "order": 13,
+    "tags": [
+      "Volatility",
+      "Options",
+      "Fed"
+    ],
+    "summary": "",
+    "status": "published",
+    "note": "",
+    "groupId": "2026-06"
+  },
+  {
+    "path": "insights/market-recap-20260526.html",
+    "category": "insights",
+    "title": "Weekly Market Recap | May 26 – May 29, 2026: Ninth Up, Peace Trade, DELL Pays the Tape",
+    "indexTitle": "Weekly Market Recap | May 26 – May 29, 2026: Ninth Up, Peace Trade, DELL Pays the Tape",
+    "date": "2026-05-26",
+    "order": 14,
+    "tags": [
+      "Volatility",
+      "Options",
+      "Fed"
+    ],
+    "summary": "",
+    "status": "published",
+    "note": "",
+    "groupId": "2026-05"
+  },
+  {
+    "path": "insights/market-recap-20260518.html",
+    "category": "insights",
+    "title": "Weekly Market Recap | May 18 - May 22, 2026: Buying the Bid, Selling the Vol",
+    "indexTitle": "Weekly Market Recap | May 18 - May 22, 2026: Buying the Bid, Selling the Vol",
+    "date": "2026-05-18",
+    "order": 15,
+    "tags": [
+      "Volatility",
+      "Options"
+    ],
+    "summary": "The Dow set a record. The household set a 74-year low. Eight weeks up. NVDA beat and the vol got sold. This is a tape paying you to be short body and long tails.",
+    "status": "published",
+    "note": "",
+    "groupId": "2026-05"
+  },
+  {
+    "path": "insights/market-recap-20260511.html",
+    "category": "insights",
+    "title": "Weekly Market Recap | May 11 - May 15, 2026: The Handoff",
+    "indexTitle": "Weekly Market Recap | May 11 - May 15, 2026: The Handoff",
+    "date": "2026-05-11",
+    "order": 16,
+    "tags": [
+      "Volatility",
+      "Options",
+      "Fed",
+      "CTA"
+    ],
+    "summary": "Equities printed fresh records into Thursday. Friday gave it all back. Powell handed the Fed to Warsh on the worst inflation print in three years, the 30Y broke 5% at auction for the first time since 2007, and the 10Y closed at a one-year high. Weekly net was deceptively quiet. The week's story was the bond market.",
+    "status": "published",
+    "note": "",
+    "groupId": "2026-05"
+  },
+  {
+    "path": "insights/market-recap-20260504.html",
+    "category": "insights",
+    "title": "Weekly Market Recap | May 4 - May 8, 2026: AI Bottlenecks Become the Trade",
+    "indexTitle": "Weekly Market Recap | May 4 - May 8, 2026: AI Bottlenecks Become the Trade",
+    "date": "2026-05-04",
+    "order": 17,
+    "tags": [
+      "Options",
+      "Dollar",
+      "Fed"
+    ],
+    "summary": "Risk assets extended the rally, but the macro setup was not as clean as the index move suggested. SPX gained 2.3%, NDX rose 4.5% and closed above 26,000 for the first time, while the Dow was flat. This was the market’s sixth straight weekly gain, but breadth stayed narrow. Tech and semis carried the tape, while energy and materials lagged.",
+    "status": "published",
+    "note": "",
+    "groupId": "2026-05"
+  },
+  {
+    "path": "insights/market-recap-20260427.html",
+    "category": "insights",
+    "title": "Weekly Market Recap | Apr 27 - May 1, 2026: Compression Without Resolution",
+    "indexTitle": "Weekly Market Recap | Apr 27 - May 1, 2026: Compression Without Resolution",
+    "date": "2026-04-27",
+    "order": 18,
+    "tags": [
+      "Volatility",
+      "Options",
+      "Dollar",
+      "Fed"
+    ],
+    "summary": "A week defined by a fragmenting Fed, record chip sector returns, and a stagflation print the market chose to ignore.",
+    "status": "published",
+    "note": "",
+    "groupId": "2026-05"
+  },
+  {
+    "path": "insights/market-recap-20260420.html",
+    "category": "insights",
+    "title": "Weekly Market Recap | Apr 20 - Apr 24, 2026: The Tape That Refused to Break",
+    "indexTitle": "Weekly Market Recap | Apr 20 - Apr 24, 2026: The Tape That Refused to Break",
+    "date": "2026-04-20",
+    "order": 19,
+    "tags": [
+      "Volatility",
+      "Liquidity",
+      "Options"
+    ],
+    "summary": "The S&P closed +0.55% on the week at 7,165.08. The Nasdaq added 1.5% to 24,836.60. Both closed at fresh records. Underneath, every risk we flagged last week got tested, and the surface absorbed them.",
+    "status": "published",
+    "note": "",
+    "groupId": "2026-04"
+  },
+  {
+    "path": "insights/market-recap-20260413.html",
+    "category": "insights",
+    "title": "Weekly Market Recap | Apr 13 - Apr 17, 2026: The Post-Ceasefire Paradox",
+    "indexTitle": "Weekly Market Recap | Apr 13 - Apr 17, 2026: The Post-Ceasefire Paradox",
+    "date": "2026-04-13",
+    "order": 20,
+    "tags": [
+      "Volatility",
+      "Equities",
+      "Options",
+      "CTA"
+    ],
+    "summary": "Record highs, VIX below 20, a ceasefire to close the week. On paper, risk-on. Below the surface, the vol surface flattened to where short premium no longer sells at a fair price.",
+    "status": "published",
+    "note": "",
+    "groupId": "2026-04"
+  },
+  {
+    "path": "insights/market-recap-20260406.html",
+    "category": "insights",
+    "title": "Weekly Market Recap | Apr 6 – Apr 10, 2026: The Ceasefire Effect",
+    "indexTitle": "Weekly Market Recap | Apr 6 – Apr 10, 2026: The Ceasefire Effect",
+    "date": "2026-04-06",
+    "order": 21,
+    "tags": [
+      "Volatility",
+      "Options",
+      "Fed"
+    ],
+    "summary": "The week was defined by two days of near silence and three days of uncertainty following the ceasefire.",
+    "status": "published",
+    "note": "",
+    "groupId": "2026-04"
+  },
+  {
+    "path": "insights/market-recap-20260330.html",
+    "category": "insights",
+    "title": "Weekly Market Recap | Mar 30 – Apr 2, 2026: Selling Volatility, Not Direction",
+    "indexTitle": "Weekly Market Recap | Mar 30 – Apr 2, 2026: Selling Volatility, Not Direction",
+    "date": "2026-03-30",
+    "order": 22,
+    "tags": [
+      "Volatility",
+      "Options"
+    ],
+    "summary": "The Easter-shortened week only gave us four trading days, but volatility was anything but quiet.",
+    "status": "published",
+    "note": "",
+    "groupId": "2026-04"
+  },
+  {
+    "path": "lessons/l01-what-is-an-option.html",
+    "category": "education",
+    "title": "What an Option Is",
+    "indexTitle": "What an Option Is",
+    "date": "",
+    "order": 1,
+    "tags": [],
+    "summary": "An options contract is a deal between two people about a future price. That is the entire idea. Everything else is detail.",
+    "status": "published",
+    "track": "track-foundations",
+    "code": "L.01",
+    "duration": "10 min",
+    "relatedLessons": [
+      "lessons/l02-calls-puts-and-payoffs.html"
+    ]
+  },
+  {
+    "path": "lessons/l02-calls-puts-and-payoffs.html",
+    "category": "education",
+    "title": "Calls, Puts, and Payoff Diagrams",
+    "indexTitle": "Calls, Puts, and Payoff Diagrams",
+    "date": "",
+    "order": 2,
+    "tags": [],
+    "summary": "Four primary positions, four payoff shapes. Once you can draw these from memory, every other strategy you will ever encounter is a recombination of them.",
+    "status": "published",
+    "track": "track-foundations",
+    "code": "L.02",
+    "duration": "14 min",
+    "relatedLessons": [
+      "lessons/l01-what-is-an-option.html",
+      "lessons/l03-reading-the-options-chain.html"
+    ]
+  },
+  {
+    "path": "lessons/l03-reading-the-options-chain.html",
+    "category": "education",
+    "title": "Reading the Options Chain",
+    "indexTitle": "Reading the Options Chain",
+    "date": "",
+    "order": 3,
+    "tags": [],
+    "summary": "The chain is where every options decision starts. Most of the information you need is in front of you. Most people only read about a third of it.",
+    "status": "published",
+    "track": "track-foundations",
+    "code": "L.03",
+    "duration": "12 min",
+    "relatedLessons": [
+      "lessons/l02-calls-puts-and-payoffs.html",
+      "lessons/l04-settlement-exercise-and-assignment.html"
+    ]
+  },
+  {
+    "path": "lessons/l04-settlement-exercise-and-assignment.html",
+    "category": "education",
+    "title": "Settlement, Exercise, and Assignment",
+    "indexTitle": "Settlement, Exercise, and Assignment",
+    "date": "",
+    "order": 4,
+    "tags": [],
+    "summary": "Most options are never exercised. Of those that are, most do not surprise anyone. The mechanics matter precisely because they handle the few that do.",
+    "status": "published",
+    "track": "track-foundations",
+    "code": "L.04",
+    "duration": "11 min",
+    "relatedLessons": [
+      "lessons/l03-reading-the-options-chain.html",
+      "lessons/l05-delta-directional-exposure.html"
+    ]
+  },
+  {
+    "path": "lessons/l05-delta-directional-exposure.html",
+    "category": "education",
+    "title": "Delta: Directional Exposure",
+    "indexTitle": "Delta: Directional Exposure",
+    "date": "",
+    "order": 5,
+    "tags": [],
+    "summary": "Delta tells you how much your option price moves when the stock moves a dollar. It is the first thing every trader checks, and the only Greek most retail traders ever learn.",
+    "status": "published",
+    "track": "track-greeks",
+    "code": "L.05",
+    "duration": "13 min",
+    "relatedLessons": [
+      "lessons/l04-settlement-exercise-and-assignment.html",
+      "lessons/l06-gamma-the-convexity-of-delta.html"
+    ]
+  },
+  {
+    "path": "lessons/l06-gamma-the-convexity-of-delta.html",
+    "category": "education",
+    "title": "Gamma: The Convexity of Delta",
+    "indexTitle": "Gamma: The Convexity of Delta",
+    "date": "",
+    "order": 6,
+    "tags": [],
+    "summary": "Gamma is the Greek that breaks naive intuition. It is small when nothing is happening and brutal when everything is. Almost every options blow-up in history involves someone underestimating gamma.",
+    "status": "published",
+    "track": "track-greeks",
+    "code": "L.06",
+    "duration": "15 min",
+    "relatedLessons": [
+      "lessons/l05-delta-directional-exposure.html",
+      "lessons/l07-theta-the-cost-of-carrying-time.html"
+    ]
+  },
+  {
+    "path": "lessons/l07-theta-the-cost-of-carrying-time.html",
+    "category": "education",
+    "title": "Theta: The Cost of Carrying Time",
+    "indexTitle": "Theta: The Cost of Carrying Time",
+    "date": "",
+    "order": 7,
+    "tags": [],
+    "summary": "Theta is what option buyers pay every day they hold a position. It is also what sellers earn. The distribution is wildly uneven across the option's life.",
+    "status": "published",
+    "track": "track-greeks",
+    "code": "L.07",
+    "duration": "12 min",
+    "relatedLessons": [
+      "lessons/l06-gamma-the-convexity-of-delta.html",
+      "lessons/l08-vega-pricing-the-surface.html"
+    ]
+  },
+  {
+    "path": "lessons/l08-vega-pricing-the-surface.html",
+    "category": "education",
+    "title": "Vega: Pricing the Surface",
+    "indexTitle": "Vega: Pricing the Surface",
+    "date": "",
+    "order": 8,
+    "tags": [],
+    "summary": "Vega is the Greek that connects every option to the broader volatility market. When VIX moves, vega is the channel through which it moves your portfolio.",
+    "status": "published",
+    "track": "track-greeks",
+    "code": "L.08",
+    "duration": "14 min",
+    "relatedLessons": [
+      "lessons/l07-theta-the-cost-of-carrying-time.html",
+      "lessons/l09-rho-and-the-quiet-greeks.html"
+    ]
+  },
+  {
+    "path": "lessons/l09-rho-and-the-quiet-greeks.html",
+    "category": "education",
+    "title": "Rho and the Quiet Greeks",
+    "indexTitle": "Rho and the Quiet Greeks",
+    "date": "",
+    "order": 9,
+    "tags": [],
+    "summary": "Rho rarely moves option prices on a daily basis. But over months, in a rising rate environment, it can dominate. The other minor Greeks fill in the corners.",
+    "status": "published",
+    "track": "track-greeks",
+    "code": "L.09",
+    "duration": "11 min",
+    "relatedLessons": [
+      "lessons/l08-vega-pricing-the-surface.html",
+      "lessons/l10-implied-vs-realized-volatility.html"
+    ]
+  },
+  {
+    "path": "lessons/l10-implied-vs-realized-volatility.html",
+    "category": "education",
+    "title": "Implied vs Realized Volatility",
+    "indexTitle": "Implied vs Realized Volatility",
+    "date": "",
+    "order": 10,
+    "tags": [],
+    "summary": "Implied is what you pay. Realized is what you get. The gap between them is where every options trader lives.",
+    "status": "published",
+    "track": "track-volatility",
+    "code": "L.10",
+    "duration": "13 min",
+    "relatedLessons": [
+      "lessons/l09-rho-and-the-quiet-greeks.html",
+      "lessons/l11-the-variance-risk-premium.html"
+    ]
+  },
+  {
+    "path": "lessons/l11-the-variance-risk-premium.html",
+    "category": "education",
+    "title": "The Variance Risk Premium",
+    "indexTitle": "The Variance Risk Premium",
+    "date": "",
+    "order": 11,
+    "tags": [],
+    "summary": "Implied vol exceeds realized vol on average. That gap is the variance risk premium, and it is the structural edge that pays short-vol traders for taking on the risk that buyers want to hedge.",
+    "status": "published",
+    "track": "track-volatility",
+    "code": "L.11",
+    "duration": "18 min",
+    "relatedLessons": [
+      "lessons/l10-implied-vs-realized-volatility.html",
+      "lessons/l12-skew-and-the-smirk.html"
+    ]
+  },
+  {
+    "path": "lessons/l12-skew-and-the-smirk.html",
+    "category": "education",
+    "title": "Skew and the Smirk",
+    "indexTitle": "Skew and the Smirk",
+    "date": "",
+    "order": 12,
+    "tags": [],
+    "summary": "Black-Scholes assumes one volatility for all strikes. Markets disagree. The shape of how IV varies across strikes encodes what people are afraid of.",
+    "status": "published",
+    "track": "track-volatility",
+    "code": "L.12",
+    "duration": "14 min",
+    "relatedLessons": [
+      "lessons/l11-the-variance-risk-premium.html",
+      "lessons/l13-term-structure.html"
+    ]
+  },
+  {
+    "path": "lessons/l13-term-structure.html",
+    "category": "education",
+    "title": "Term Structure: Contango and Backwardation",
+    "indexTitle": "Term Structure: Contango and Backwardation",
+    "date": "",
+    "order": 13,
+    "tags": [],
+    "summary": "IV varies not just across strikes but across expiries. The shape of that curve tells you what regime the market thinks it is in.",
+    "status": "published",
+    "track": "track-volatility",
+    "code": "L.13",
+    "duration": "15 min",
+    "relatedLessons": [
+      "lessons/l12-skew-and-the-smirk.html",
+      "lessons/l14-the-vix-complex.html"
+    ]
+  },
+  {
+    "path": "lessons/l14-the-vix-complex.html",
+    "category": "education",
+    "title": "The VIX Complex",
+    "indexTitle": "The VIX Complex",
+    "date": "",
+    "order": 14,
+    "tags": [],
+    "summary": "The VIX is the most-watched volatility number in the world. It is also one of the most misunderstood. The complex of products built on top of it is bigger than most people realize.",
+    "status": "published",
+    "track": "track-volatility",
+    "code": "L.14",
+    "duration": "15 min",
+    "relatedLessons": [
+      "lessons/l13-term-structure.html",
+      "lessons/l15-vertical-spreads.html"
+    ]
+  },
+  {
+    "path": "lessons/l15-vertical-spreads.html",
+    "category": "education",
+    "title": "Vertical Spreads",
+    "indexTitle": "Vertical Spreads: Bull and Bear",
+    "date": "",
+    "order": 15,
+    "tags": [],
+    "summary": "A vertical spread is the cleanest expression of a directional view with bounded risk. It is the first multi-leg structure most traders learn, and it remains useful long after fancier structures have been tried and abandoned.",
+    "status": "published",
+    "track": "track-strategies",
+    "code": "L.15",
+    "duration": "14 min",
+    "relatedLessons": [
+      "lessons/l14-the-vix-complex.html",
+      "lessons/l16-iron-condors-and-iron-butterflies.html"
+    ]
+  },
+  {
+    "path": "lessons/l16-iron-condors-and-iron-butterflies.html",
+    "category": "education",
+    "title": "Iron Condors and Iron Butterflies",
+    "indexTitle": "Iron Condors and Iron Butterflies",
+    "date": "",
+    "order": 16,
+    "tags": [],
+    "summary": "An iron condor is a credit spread on each side of the market. It pays you to be right that the underlying will not move much. Most short-premium programs use it as their default structure.",
+    "status": "published",
+    "track": "track-strategies",
+    "code": "L.16",
+    "duration": "16 min",
+    "relatedLessons": [
+      "lessons/l15-vertical-spreads.html",
+      "lessons/l17-calendars-and-diagonals.html"
+    ]
+  },
+  {
+    "path": "lessons/l17-calendars-and-diagonals.html",
+    "category": "education",
+    "title": "Calendars and Diagonals",
+    "indexTitle": "Calendars and Diagonals",
+    "date": "",
+    "order": 17,
+    "tags": [],
+    "summary": "Calendar spreads are bets on time decay differentials and term-structure shape. They are the most popular structure that almost no one understands well.",
+    "status": "published",
+    "track": "track-strategies",
+    "code": "L.17",
+    "duration": "15 min",
+    "relatedLessons": [
+      "lessons/l16-iron-condors-and-iron-butterflies.html",
+      "lessons/l18-straddles-and-strangles.html"
+    ]
+  },
+  {
+    "path": "lessons/l18-straddles-and-strangles.html",
+    "category": "education",
+    "title": "Straddles and Strangles",
+    "indexTitle": "Straddles and Strangles",
+    "date": "",
+    "order": 18,
+    "tags": [],
+    "summary": "Straddles and strangles are pure volatility plays. They have no directional view. They only care whether the underlying moves a lot or stays flat.",
+    "status": "published",
+    "track": "track-strategies",
+    "code": "L.18",
+    "duration": "13 min",
+    "relatedLessons": [
+      "lessons/l17-calendars-and-diagonals.html",
+      "lessons/l19-covered-calls-and-cash-secured-puts.html"
+    ]
+  },
+  {
+    "path": "lessons/l19-covered-calls-and-cash-secured-puts.html",
+    "category": "education",
+    "title": "Covered Calls and Cash-Secured Puts",
+    "indexTitle": "Covered Calls and Cash-Secured Puts",
+    "date": "",
+    "order": 19,
+    "tags": [],
+    "summary": "Covered calls and cash-secured puts are the entry-level short-premium strategies. They are also the most misunderstood. Run carelessly, they amount to selling your upside cheap.",
+    "status": "published",
+    "track": "track-strategies",
+    "code": "L.19",
+    "duration": "13 min",
+    "relatedLessons": [
+      "lessons/l18-straddles-and-strangles.html",
+      "lessons/l20-dealer-gamma-exposure.html"
+    ]
+  },
+  {
+    "path": "lessons/l20-dealer-gamma-exposure.html",
+    "category": "education",
+    "title": "Dealer Gamma Exposure (GEX)",
+    "indexTitle": "Dealer Gamma Exposure (GEX)",
+    "date": "",
+    "order": 20,
+    "tags": [],
+    "summary": "Every option you trade has a counterparty. That counterparty hedges. The aggregate hedging behavior of dealers shapes intraday price action in ways that have nothing to do with fundamentals.",
+    "status": "published",
+    "track": "track-microstructure",
+    "code": "L.20",
+    "duration": "17 min",
+    "relatedLessons": [
+      "lessons/l19-covered-calls-and-cash-secured-puts.html",
+      "lessons/l21-25-delta-skew.html"
+    ]
+  },
+  {
+    "path": "lessons/l21-25-delta-skew.html",
+    "category": "education",
+    "title": "25-Delta Skew as a Positioning Signal",
+    "indexTitle": "25-Delta Skew as a Positioning Signal",
+    "date": "",
+    "order": 21,
+    "tags": [],
+    "summary": "The shape of skew is set by who is hedging and who is selling. Reading it carefully tells you what positioning looks like before any survey or report would.",
+    "status": "published",
+    "track": "track-microstructure",
+    "code": "L.21",
+    "duration": "15 min",
+    "relatedLessons": [
+      "lessons/l20-dealer-gamma-exposure.html",
+      "lessons/l22-pin-risk-and-expiration-dynamics.html"
+    ]
+  },
+  {
+    "path": "lessons/l22-pin-risk-and-expiration-dynamics.html",
+    "category": "education",
+    "title": "Pin Risk and Expiration Dynamics",
+    "indexTitle": "Pin Risk and Expiration Dynamics",
+    "date": "",
+    "order": 22,
+    "tags": [],
+    "summary": "On expiration day, options stop being abstract derivatives and become deliverable contracts. The hours leading up to the close create their own microstructure.",
+    "status": "published",
+    "track": "track-microstructure",
+    "code": "L.22",
+    "duration": "12 min",
+    "relatedLessons": [
+      "lessons/l21-25-delta-skew.html",
+      "lessons/l23-event-volatility.html"
+    ]
+  },
+  {
+    "path": "lessons/l23-event-volatility.html",
+    "category": "education",
+    "title": "Event Volatility: FOMC, CPI, NFP",
+    "indexTitle": "Event Volatility: FOMC, CPI, NFP",
+    "date": "",
+    "order": 23,
+    "tags": [],
+    "summary": "Scheduled events create predictable patterns in implied volatility. The pre-event premium and post-event crush are the most reliable patterns in the entire options market.",
+    "status": "published",
+    "track": "track-microstructure",
+    "code": "L.23",
+    "duration": "14 min",
+    "relatedLessons": [
+      "lessons/l22-pin-risk-and-expiration-dynamics.html",
+      "lessons/l24-options-flow.html"
+    ]
+  },
+  {
+    "path": "lessons/l24-options-flow.html",
+    "category": "education",
+    "title": "Options Flow and Order Internalization",
+    "indexTitle": "Options Flow and Order Internalization",
+    "date": "",
+    "order": 24,
+    "tags": [],
+    "summary": "Volume and open interest tell you what is held. Flow tells you what is being bought and sold right now. The two are different stories.",
+    "status": "published",
+    "track": "track-microstructure",
+    "code": "L.24",
+    "duration": "14 min",
+    "relatedLessons": [
+      "lessons/l23-event-volatility.html"
+    ]
+  },
+  {
+    "path": "options-guide.html",
+    "category": "education",
+    "title": "Options, from zero",
+    "indexTitle": "Options, from zero",
+    "date": "",
+    "order": 0,
+    "tags": [],
+    "summary": "A fast track for the absolute beginner. No formulas to memorise. No jargon for its own sake. Just the structure of the contract, the way it decays, and the shape of its payoff.",
+    "status": "published",
+    "special": "guide"
+  }
+]

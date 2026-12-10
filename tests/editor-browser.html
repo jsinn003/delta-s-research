@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>CMS editor browser checks</title>
+<link rel="stylesheet" href="../admin/admin.css">
+<script defer src="../assets/article-charts.js"></script>
+<h1>CMS editor browser checks</h1><pre id="result">Running…</pre><main id="fixture"></main>
+<script type="module">
+import { visualEditor } from '/admin/editor.mjs';
+import { checkAdvanced, sourceDiff } from '/admin/advanced.mjs';
+import { previewDocument, previewSandbox } from '/admin/preview.mjs';
+import { mentionsImage } from '/admin/store.mjs';
+import { chart } from '/admin/components.mjs';
+
+const result=document.querySelector('#result');
+const checks=[];
+const assert=(value,label)=>{
+  if (!value) throw Error(label);
+  checks.push(label);
+};
+const tick=()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+const host=document.querySelector('#fixture');
+const button=(label,where=host)=>[...where.querySelectorAll('button')].find(x=>x.textContent===label);
+function input(element,text) {
+  element.value=text;
+  element.dispatchEvent(new Event('input',{bubbles:true}));
+}
+function edit(element,text) {
+  element.focus();
+  element.firstChild.data=text;
+  element.dispatchEvent(new InputEvent('input',{bubbles:true}));
+  element.blur();
+}
+const show=(path,html)=>{
+  const model={path,html,category:'education'};
+  visualEditor(host,model,()=>{},()=>({paths:['images/new cover.png'],data:{}}));
+  return model;
+};
+function insert(type) {
+  const select=host.querySelector('[aria-label="Content block type"]');
+  select.value=type;
+  button('Insert block').click();
+  return document.querySelector('dialog[open]');
+}
+try {
+  assert(mentionsImage('<img srcset="../images/My%20photo.jpg 2x">','images/My photo.jpg') &&
+    !mentionsImage('images/other-photo.jpg','images/photo.jpg'),'Draft references decode URLs and avoid partial filenames');
+  const model=show('options-guide.html',`<article class="article-body">
+<p>Original <strong class='semantics'><em>rich</em></strong> <a href='/research.html' title='Keep' rel='bookmark'>source</a>.</p>
+<ul><li>Parent<ul><li>Child</li></ul>tail</li></ul>
+<p>Second <img src="images/old.png" data-credit='Keep' class='legacy' width='200' alt="Old"> after</p>
+<div class="data-table-wrap"><table><thead><tr><th>A</th><th>B</th></tr></thead><tbody><tr><td class="number"><em>Old</em></td><td>2</td></tr></tbody></table></div>
+<svg id="kept" viewBox="0 0 10 10"><circle r="2" fill="red" /></svg>
+</article>`);
+  let slots=[...host.querySelectorAll('.editable')];
+  const first=slots.find(x=>x.textContent.startsWith('Original'));
+  const tail=slots.find(x=>x.textContent==='tail');
+  const second=slots.find(x=>x.textContent==='Second ');
+  edit(first,'A longer beginning ');
+  edit(tail,'new tail');
+  edit(second,'Before ');
+  edit(first,'Again ');
+  assert(model.html.includes("Again <strong class='semantics'><em>rich</em></strong>") &&
+    model.html.includes("href='/research.html' title='Keep' rel='bookmark'") &&
+    model.html.includes('<li>Parent<ul><li>Child</li></ul>new tail</li>') &&
+    model.html.includes('<p>Before <img'), 'Consecutive rich, nested, and mixed-content edits preserve markup and sibling ranges');
+
+  button('Edit Image').click();
+  let dialog=document.querySelector('dialog[open]');
+  button('Browse Media Library',dialog).click();
+  const gallery=document.querySelector('.media-picker[open]');
+  gallery.querySelector('.media-picker-card').click();
+  button('Select Image',gallery).click();
+  input([...dialog.querySelectorAll('label')].find(x=>x.textContent.startsWith('Alt text')).querySelector('input'),'New alt');
+  input([...dialog.querySelectorAll('label')].find(x=>x.textContent.startsWith('Width')).querySelector('input'),'220');
+  button('Apply',dialog).click();
+  assert(model.html.includes(`src="images/new%20cover.png" data-credit='Keep' class='legacy' width="220" alt="New alt"`),
+    'Standalone image replacement preserves unrelated attributes and uses root-relative location correctly');
+
+  button('Edit Table').click();
+  dialog=document.querySelector('dialog[open]');
+  input(dialog.querySelector('[aria-label="Row 1, column 1"]'),'Longer');
+  button('Apply',dialog).click();
+  assert(model.html.includes('<td class="number"><em>Longer</em></td>'), 'Grid cell edits retain historical formatting and attributes');
+  button('Edit Table').click();
+  dialog=document.querySelector('dialog[open]');
+  button('Add column',dialog).click();
+  button('Add row',dialog).click();
+  input(dialog.querySelector('[aria-label="Row 2, column 3"]'),'New cell');
+  button('Apply',dialog).click();
+  assert(model.html.includes('<td class="number"><em>Longer</em></td>') && model.html.includes('<td>New cell</td>') &&
+    model.html.includes('<table><thead>') && model.html.includes('</tbody></table>'), 'Resizing a grid keeps existing markup and table sections');
+  dialog=insert('Table');
+  input(dialog.querySelector('[aria-label="Bulk data"]'),'Name\tValue\nPipe | literal\t0');
+  button('Import into grid',dialog).click();
+  button('Apply',dialog).click();
+  assert(model.html.includes('<td>Pipe | literal</td><td>0</td>'),'Tab import feeds editable table cells');
+
+  dialog=insert('Chart');
+  input(dialog.querySelector('[aria-label="Row 1, column 1"]'),'Zero');
+  input(dialog.querySelector('[aria-label="Row 1, column 2"]'),'0');
+  await tick();
+  assert(dialog.querySelector('canvas')?.width>0,'Chart displays while editing cells');
+  button('Apply',dialog).click();
+  await tick();
+  const rendered=host.querySelector('.cms-chart canvas');
+  rendered.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight'}));
+  assert(host.querySelector('.cms-chart output').textContent.includes('Value: 0') && model.html.includes('[0]'),'Saved chart renders in the editor and preserves zero');
+
+  button('Advanced source').click();
+  dialog=document.querySelector('dialog[open]');
+  const code=dialog.querySelector('[aria-label="Component source"]');
+  input(code,code.value.replace('red','blue'));
+  button('Check changes',dialog).click();
+  assert(dialog.querySelector('pre').textContent.includes('− ') && !button('Apply checked changes',dialog).disabled,'Advanced changes show a diff and require a successful check');
+  button('Apply checked changes',dialog).click();
+  assert(model.html.includes('fill="blue"'), 'Checked SVG edit remains a local fragment replacement');
+  assert(checkAdvanced('<div>old</div>','<div onmouseover="void(0)">new</div>').length &&
+    checkAdvanced('<div>old</div>','</section><div>new</div>').length &&
+    checkAdvanced('<svg id="keep"></svg>','<svg></svg>').length &&
+    checkAdvanced('<div><script>/* original */<\/script></div>','<div>new</div>').length &&
+    sourceDiff('a','b').includes('+ b'), 'Advanced source rejects executable, unbalanced, and anchor-breaking edits');
+
+  const fixture=`<base href="/admin/"><meta http-equiv="refresh" content="0;url=/admin/"><p>Visible preview</p>
+    <script>parent.postMessage('raw-preview-script','*');<\/script>
+    <form action="/local-cms/commit"><input></form><iframe src="/admin/"></iframe>
+    <img src="/local-cms/state" onerror="parent.postMessage('raw-preview-script','*')">
+    <svg><use href="/admin/"></use><set attributeName="href" to="/admin/"></set></svg>
+    <template shadowrootmode="open"><img src="/local-cms/state"></template>`;
+  const renderedPreview=previewDocument(fixture+chart([['Label','Preview chart'],['Zero','0']],'line','Preview chart'),'options-guide.html');
+  assert(!/raw-preview-script|local-cms\/|http-equiv="refresh"|<iframe|<form|shadowrootmode/.test(renderedPreview) &&
+    renderedPreview.includes("connect-src &#39;none&#39;") && renderedPreview.includes('Visible preview'),'Preview strips active markup and forbids connections');
+  const frame=document.createElement('iframe');
+  frame.setAttribute('sandbox',previewSandbox);
+  const loaded=new Promise(resolve=>frame.addEventListener('load',resolve,{once:true}));
+  frame.srcdoc=renderedPreview;
+  host.append(frame);
+  await loaded;
+  assert(frame.contentDocument===null && !previewSandbox.includes('allow-same-origin'),'Preview browser origin is opaque');
+  model.disposeEditor();
+  result.textContent='PASS · '+checks.length+' checks\n'+checks.join('\n');
+} catch (error) {
+  result.textContent='FAIL · '+error.message+'\n'+checks.join('\n');
+  console.error(error);
+}
+</script>
+</html>

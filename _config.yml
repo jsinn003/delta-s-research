@@ -1,0 +1,7 @@
+# Keep development and browser fixtures out of branch-based GitHub Pages builds.
+exclude:
+  - tests
+  - local_server.py
+  - README.md
+  - _reference
+  - .acceptance

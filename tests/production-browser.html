@@ -1,0 +1,89 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Production CMS Mock</title>
+<link rel="stylesheet" href="/admin/admin.css">
+<header class="top"><span class="brand"><img src="/assets/brand-mark.png" alt="" width="42" height="42"> Delta S Research</span><span class="environment">Mock GitHub API</span></header>
+<main id="ui"></main><output id="results" role="status">Checking publication rules…</output>
+<script type="module">
+import { showLogin } from '/admin/login.mjs';
+import { createGitHub } from '/admin/github.mjs';
+import { validatePublishedHTML } from '/admin/publish-security.mjs';
+const root=document.querySelector('#ui'), report=document.querySelector('#results');
+const mockToken='demo-token-not-a-credential';
+const hash=n=>String(n).padStart(40,'0');
+const base=hash(1), commit=hash(4);
+let head=base, fail=false;
+const response=(body,status=200)=>new Response(JSON.stringify(body),{status});
+const request=async(url,options)=>{
+  const u=new URL(url);
+  if(u.origin!=='https://api.github.com' || u.href.includes(mockToken)) throw Error('Request boundary failed.');
+  if(options.headers.Authorization!=='Bearer '+mockToken) return response({},401);
+  if(u.pathname==='/user')return response({login:'mock-owner'});
+  if(u.pathname.endsWith('/delta-s-research'))return response({full_name:'jsinn003/delta-s-research',permissions:{push:true}});
+  if(u.pathname.includes('/rules/branches/'))return response([]);
+  if(u.pathname.includes('/branches/'))return response({protected:fail});
+  if(u.pathname.includes('/git/ref/'))return response({object:{sha:head}});
+  if(u.pathname.endsWith('/git/commits/'+base))return response({tree:{sha:hash(2)}});
+  if(u.pathname.endsWith('/git/blobs'))return response({sha:hash(5)},201);
+  if(u.pathname.endsWith('/git/trees'))return response({sha:hash(3)},201);
+  if(u.pathname.endsWith('/git/commits'))return response({sha:commit},201);
+  if(u.pathname.includes('/git/refs/')) {
+    if(fail)return response({},422);
+    head=commit;return response({object:{sha:head}});
+  }
+  return response({});
+};
+const label=(tag,text)=>Object.assign(document.createElement(tag),{textContent:text});
+function screen() {
+  showLogin(root,{onLogin:async token=>{
+    const progress=label('div','');
+    const notice=label('p','');
+    const messages=[];
+    const session=createGitHub({branch:'mock-release',request,progress:msg=>{
+      messages.push(msg);
+      progress.replaceChildren(...messages.map(message=>label('p',message)));
+    }});
+    await session.signIn(token);
+    const publish=label('button','Simulate publication');
+    publish.className='primary';
+    const reject=label('button','Simulate branch rejection');
+    const logout=label('button','Logout');
+    logout.onclick=()=>{session.signOut();screen();};
+    async function write(shouldFail) {
+      head=base; fail=shouldFail;
+      messages.length=0;progress.replaceChildren();notice.textContent='';
+      try{
+        const auth=await session.signIn(mockToken);
+        if(!auth.branch)throw Error('Authentication failed.');
+        const path='research/mock.html';
+        const result=await session.commit({revision:base,entry:{path,action:'published'},files:{[path]:'<p>Mock article</p>'}});
+        notice.textContent='Mock commit successful · Deployment pending · '+result.hash;
+      }catch(error){notice.textContent=error.message;}
+    }
+    publish.onclick=()=>write(false);
+    reject.onclick=()=>write(true);
+    root.replaceChildren(label('h1','Administration Portal'),label('p','Signed in to Mock GitHub API. No external requests.'),logout,publish,reject,progress,notice);
+  }});
+}
+screen();
+try {
+  const catalog=await fetch('/content/catalog.json').then(res=>res.json());
+  const pages=['index.html','research.html','market-insights.html','education.html','announcements/index.html',...catalog.map(row=>row.path)];
+  for(const path of pages) await validatePublishedHTML(await fetch('/'+path).then(res=>res.text()),path);
+  const hostile=[
+    '<script src="https://external.invalid/plain.js"><\/script>',
+    '<img src="images/test.png" onload="void 0">',
+    '<a href="javascript:void 0">Blocked URL</a>',
+    '<svg><foreignObject>Restricted element</foreignObject></svg>',
+    '<iframe src="/admin/"></iframe>',
+    '<meta http-equiv="refresh" content="0;url=/admin/">',
+    '<img src="blob:https://deltasresearch.com/testing-placeholder">',
+    '<a href="/admin/" target="other">Restricted opener</a>',
+    '<style>p{background:url(https://external.invalid/plain.png)}</style>'
+  ];
+  for(const html of hostile) {
+    let blocked=false;
+    try {await validatePublishedHTML(html,'research/test.html');}catch {blocked=true;}
+    if(!blocked)throw Error('Unexpectedly accepted active markup.');
+  }
+  report.textContent='PASS · '+pages.length+' reviewed pages and '+hostile.length+' rejected publishing fixtures';
+} catch(error){report.textContent='FAIL · '+error.message;}
+</script></html>

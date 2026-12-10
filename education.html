@@ -375,6 +375,14 @@
     footer { padding: 72px 24px 56px; }
   }
 </style>
+<link rel="stylesheet" href="assets/site-responsive.css">
+<script defer src="assets/site-nav.js"></script>
+<!-- brand-icons -->
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<!-- /brand-icons -->
 </head>
 <body>
 
@@ -388,6 +396,7 @@
     <li><a href="education.html" class="active">Education</a></li>
     <li><a href="index.html#about">About</a></li>
     <li><a href="index.html#contact">Contact</a></li>
+    <li><a href="announcements/">Announcements</a></li>
   </ul>
 </nav>
 
@@ -439,7 +448,7 @@
   <!-- ═══ VOLUME FEATURE ═══ -->
   <section class="intro" style="text-align: center;">
     <div class="section-label reveal">Featured · Quick-Start Guide</div>
-    <a class="volume-card reveal" href="options-guide.html">
+    <!-- cms:guide --><a class="volume-card reveal" href="options-guide.html">
       <div class="volume-card-meta">
         <span>Vol. 01</span>
         <span class="volume-card-sep">·</span>
@@ -451,7 +460,7 @@
         <span>Read the guide</span>
         <span class="volume-card-arrow">→</span>
       </div>
-    </a>
+    </a><!-- /cms:guide -->
   </section>
 
   <div class="section-rule"></div>
@@ -503,7 +512,7 @@
       </div>
     </div>
     <div class="lesson-list reveal">
-      <a class="lesson-row" href="lessons/l01-what-is-an-option.html">
+      <!-- cms:track-foundations --><a class="lesson-row" href="lessons/l01-what-is-an-option.html">
         <span class="lesson-code">L.01</span>
         <span class="lesson-name">What an Option Is</span>
         <span class="lesson-meta">10 min</span>
@@ -522,7 +531,7 @@
         <span class="lesson-code">L.04</span>
         <span class="lesson-name">Settlement, Exercise, and Assignment</span>
         <span class="lesson-meta">11 min</span>
-      </a>
+      </a><!-- /cms:track-foundations -->
     </div>
   </section>
 
@@ -538,7 +547,7 @@
       </div>
     </div>
     <div class="lesson-list reveal">
-      <a class="lesson-row" href="lessons/l05-delta-directional-exposure.html">
+      <!-- cms:track-greeks --><a class="lesson-row" href="lessons/l05-delta-directional-exposure.html">
         <span class="lesson-code">L.05</span>
         <span class="lesson-name">Delta: Directional Exposure</span>
         <span class="lesson-meta">13 min</span>
@@ -562,7 +571,7 @@
         <span class="lesson-code">L.09</span>
         <span class="lesson-name">Rho and the Quiet Greeks</span>
         <span class="lesson-meta">11 min</span>
-      </a>
+      </a><!-- /cms:track-greeks -->
     </div>
   </section>
 
@@ -578,7 +587,7 @@
       </div>
     </div>
     <div class="lesson-list reveal">
-      <a class="lesson-row" href="lessons/l10-implied-vs-realized-volatility.html">
+      <!-- cms:track-volatility --><a class="lesson-row" href="lessons/l10-implied-vs-realized-volatility.html">
         <span class="lesson-code">L.10</span>
         <span class="lesson-name">Implied vs Realized Volatility</span>
         <span class="lesson-meta">13 min</span>
@@ -602,7 +611,7 @@
         <span class="lesson-code">L.14</span>
         <span class="lesson-name">The VIX Complex</span>
         <span class="lesson-meta">15 min</span>
-      </a>
+      </a><!-- /cms:track-volatility -->
     </div>
   </section>
 
@@ -618,7 +627,7 @@
       </div>
     </div>
     <div class="lesson-list reveal">
-      <a class="lesson-row" href="lessons/l15-vertical-spreads.html">
+      <!-- cms:track-strategies --><a class="lesson-row" href="lessons/l15-vertical-spreads.html">
         <span class="lesson-code">L.15</span>
         <span class="lesson-name">Vertical Spreads: Bull and Bear</span>
         <span class="lesson-meta">14 min</span>
@@ -642,7 +651,7 @@
         <span class="lesson-code">L.19</span>
         <span class="lesson-name">Covered Calls and Cash-Secured Puts</span>
         <span class="lesson-meta">13 min</span>
-      </a>
+      </a><!-- /cms:track-strategies -->
     </div>
   </section>
 
@@ -658,7 +667,7 @@
       </div>
     </div>
     <div class="lesson-list reveal">
-      <a class="lesson-row" href="lessons/l20-dealer-gamma-exposure.html">
+      <!-- cms:track-microstructure --><a class="lesson-row" href="lessons/l20-dealer-gamma-exposure.html">
         <span class="lesson-code">L.20</span>
         <span class="lesson-name">Dealer Gamma Exposure (GEX)</span>
         <span class="lesson-meta">17 min</span>
@@ -682,7 +691,7 @@
         <span class="lesson-code">L.24</span>
         <span class="lesson-name">Options Flow and Order Internalization</span>
         <span class="lesson-meta">14 min</span>
-      </a>
+      </a><!-- /cms:track-microstructure -->
     </div>
   </section>
 

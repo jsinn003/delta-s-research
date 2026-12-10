@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><title>Local viewport regression</title>
+<h1>Local viewport regression</h1>
+<p id="progress" role="status">Running…</p><pre id="results"></pre>
+<script type="module">
+const widths=[320,375,390,430,768,1024,1440];
+const entries=await fetch('/content/catalog.json').then(r=>r.json());
+const pages=['index.html','research.html','market-insights.html','education.html','announcements/','admin/',...entries.map(x=>x.path)];
+const result={pages:pages.length,widths,checks:0,failures:[],desktop:0,desktopDifferences:[]};
+const root=path=>'/'+path;
+const test=async (path,fn)=>{
+  const iframe=document.createElement('iframe');
+  iframe.style.cssText='position:absolute;left:-20000px;top:0;width:1440px;height:900px;border:0';
+  const loaded=new Promise(resolve=>iframe.addEventListener('load',resolve,{once:true}));
+  iframe.src=root(path);
+  document.body.append(iframe);
+  try {
+    await loaded;
+    return await fn(iframe,iframe.contentDocument);
+  } finally {iframe.remove();}
+};
+const styleSnapshot=doc=>[...doc.querySelectorAll('h1,article,header,.article-list,.insights-grid,.lesson-list,.toc,footer')].map(el=>{
+  const r=el.getBoundingClientRect();
+  const s=doc.defaultView.getComputedStyle(el);
+  return [el.tagName,Math.round(r.x),Math.round(r.width),s.fontFamily,s.fontSize,s.color];
+});
+for (const path of pages) {
+  document.querySelector('#progress').textContent='Checking '+path+' · '+result.checks+' width checks';
+  await test(path,async(iframe,doc)=>{
+    if (!doc?.body || !doc.body.children.length) {result.failures.push([path,'No document']);return;}
+    for (const width of widths) {
+      iframe.style.width=width+'px';
+      const root=doc.documentElement;
+      if (root.clientWidth!==width || root.scrollWidth>width+1) result.failures.push([path,width,root.clientWidth,root.scrollWidth]);
+      const nav=doc.querySelector('body > nav .site-menu-button');
+      if (nav && width<=768) {
+        if (doc.defaultView.getComputedStyle(nav).display==='none') result.failures.push([path,width,'Missing menu']);
+        nav.click();
+        const list=doc.querySelector('.nav-links');
+        if (list.scrollWidth>list.clientWidth+1) result.failures.push([path,width,'Menu overflow']);
+        nav.click();
+      }
+      result.checks++;
+    }
+    if (!['announcements/','admin/','market-insights.html'].includes(path)) {
+      const actual=styleSnapshot(doc);
+      const expected=await test(path+'?baseline=1',(_frame,base)=>styleSnapshot(base));
+      result.desktop++;
+      if (JSON.stringify(actual)!==JSON.stringify(expected)) result.desktopDifferences.push(path);
+    }
+  });
+}
+document.querySelector('#progress').textContent='Complete';
+document.querySelector('#results').textContent=JSON.stringify(result,null,2);
+</script>
+</html>

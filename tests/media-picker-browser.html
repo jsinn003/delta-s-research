@@ -1,0 +1,96 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Gallery browser tests</title>
+<link rel="stylesheet" href="/admin/admin.css">
+<h1>Gallery browser tests</h1><pre id="results">Running…</pre><main id="fixture"></main>
+<script type="module">
+import {visualEditor} from '/admin/editor.mjs';
+import {stageImage} from '/admin/media.mjs';
+const report=document.querySelector('#results');
+const host=document.querySelector('#fixture');
+const checks=[];
+const assert=(condition,label)=>{if(!condition)throw new Error(label);checks.push(label);};
+const button=(label,root=document)=>[...root.querySelectorAll('button')].find(x=>x.textContent.trim()===label);
+const wait=async condition=>{
+  for(let i=0;i<90;i++) {
+    if(condition()) return;
+    await new Promise(resolve=>requestAnimationFrame(resolve));
+  }
+  throw Error('Expected browser state did not appear');
+};
+const png='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+lmj8AAAAASUVORK5CYII=';
+const paths=Array.from({length:100},(_,i)=>'images/chart-'+i+'.png');
+paths.push('images/missing-fixture.png');
+const data=Object.fromEntries(paths.slice(0,100).map(path=>[path,png]));
+const added={'images/chart-4.png':10000};
+const getMedia=()=>({paths,data,added,upload:async file=>{
+  const result=await stageImage(file,paths);
+  paths.push(result.path);data[result.path]=result.data;added[result.path]=Date.now();
+  return result.path;
+}});
+const model={path:'options-guide.html',category:'education',html:'<article class="article-body"><p>Unsaved text</p><img src="images/chart-2.png" data-credit="keep" alt="Existing alt" width="100" loading="lazy"></article>'};
+visualEditor(host,model,()=>{},getMedia);
+function browse() {
+  const parent=document.querySelector('.component-dialog[open]');
+  button('Browse Media Library',parent).click();
+  return {parent,gallery:document.querySelector('dialog.media-picker[open]')};
+}
+const filter=(gallery,value)=>{
+  const input=gallery.querySelector('input[type=search]');
+  input.value=value;input.dispatchEvent(new Event('input',{bubbles:true}));
+};
+const cards=gallery=>[...gallery.querySelectorAll('.media-picker-card')];
+const close=()=>new Promise(resolve=>setTimeout(resolve,0));
+try {
+  button('Edit Image',host).click();
+  let {parent,gallery}=browse();
+  assert(cards(gallery).length===101,'Gallery reads every library image and uses an internal scrolling grid');
+  assert(gallery.querySelector('.media-picker-scroll').scrollHeight>gallery.querySelector('.media-picker-scroll').clientHeight,'Large galleries scroll inside the dialog');
+  assert(getComputedStyle(cards(gallery)[0].querySelector('img')).objectFit==='contain','Thumbnails keep original aspect ratio');
+  assert(!cards(gallery).at(-1).querySelector('img').hasAttribute('src'),'Offscreen thumbnails defer loading');
+  assert(cards(gallery).filter(x=>x.getAttribute('aria-pressed')==='true').length===1,'The current image is selected');
+  filter(gallery,'chart-9');
+  assert(cards(gallery).length===11 && cards(gallery)[0].title==='chart-9.png','Filename search and numeric sort');
+  filter(gallery,'');
+  const sort=gallery.querySelector('select');
+  sort.value='recent';sort.dispatchEvent(new Event('change'));
+  assert(cards(gallery)[0].title==='chart-4.png','Recorded dates drive recent sorting');
+  const row=cards(gallery)[0];
+  row.click();
+  await wait(()=>gallery.querySelector('.media-picker-preview').textContent.includes('1 × 1 px'));
+  assert(row.getAttribute('aria-pressed')==='true','Selection reports image dimensions and accessibility state');
+  button('View larger image',gallery).click();
+  assert(gallery.classList.contains('media-picker-enlarged'),'Expanded image preview');
+  button('Back to gallery',gallery).click();
+  filter(gallery,'missing-fixture');
+  cards(gallery)[0].click();
+  await wait(()=>gallery.querySelector('.media-picker-preview').textContent.includes('Image unavailable'));
+  assert(true,'Image error has a readable fallback');
+  button('Cancel',gallery).click();
+  await close();
+  button('Apply',parent).click();
+  assert(model.html.includes('src="images/chart-2.png"') && model.html.includes('Unsaved text'),'Cancel leaves image, attributes, and article content untouched');
+
+  const component=host.querySelector('[aria-label="Content block type"]');
+  component.value='Image';button('Insert block',host).click();
+  ({parent,gallery}=browse());
+  assert(button('Select Image',gallery).disabled,'Unselected gallery cannot confirm');
+  const bytes=Uint8Array.from(atob(png.split(',')[1]),x=>x.charCodeAt(0));
+  const transfer=new DataTransfer();
+  transfer.items.add(new File([bytes],'Gallery QA.png',{type:'image/png'}));
+  const input=gallery.querySelector('input[type=file]');
+  input.files=transfer.files;
+  input.dispatchEvent(new Event('change'));
+  await wait(()=>cards(gallery).some(card=>card.title.startsWith('Gallery-QA-')&&card.getAttribute('aria-pressed')==='true'));
+  assert(!button('Select Image',gallery).disabled,'Upload stages an image and automatically selects it');
+  button('Select Image',gallery).click();
+  await close();
+  const edit=(label,value)=>{
+    const target=[...parent.querySelectorAll('label')].find(x=>x.textContent===label).querySelector('input');
+    target.value=value;
+  };
+  edit('Alt text','QA alternative');edit('Caption','QA caption');edit('Width','220');
+  button('Apply',parent).click();
+  assert(/<figure class="article-figure"><img src="images\/Gallery-QA-[^"]+" alt="QA alternative" loading="lazy" width="220">/.test(model.html) &&
+    model.html.includes('<figcaption>QA caption</figcaption>'),'Uploaded image inserts with alt, caption, dimensions and legacy-safe path');
+  report.textContent='PASS · '+checks.length+' checks\n'+checks.join('\n');
+} catch(error) {report.textContent='FAIL · '+error.message+'\n'+checks.join('\n');console.error(error);}
+</script></html>
