@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Content organization checks</title>
+<h1>Content organization browser checks</h1><pre id="out">Running…</pre>
+<script type="module">
+const output=document.querySelector('#out');
+const done=[];
+const assert=(value,label)=>{if(!value) throw new Error(label);done.push(label);};
+async function open(path) {
+  const frame=document.createElement('iframe');
+  frame.width='390';frame.height='600';
+  const loaded=new Promise(resolve=>frame.addEventListener('load',resolve,{once:true}));
+  frame.src='/'+path;
+  document.body.append(frame);
+  await loaded;
+  return frame.contentDocument;
+}
+const query=(doc,value)=>{
+  const input=doc.querySelector('#search');
+  input.value=value;
+  input.dispatchEvent(new Event('input',{bubbles:true}));
+  return input;
+};
+const options=doc=>[...doc.querySelectorAll('[role=option]')];
+const key=(input,key)=>input.dispatchEvent(new KeyboardEvent('keydown',{key,bubbles:true,cancelable:true}));
+try {
+  const research=await open('research.html');
+  assert(!research.querySelector('.highlight-section'),'Initial highlights are empty');
+  query(research,'  MARKET EFFICIENCY  ');
+  assert(options(research).some(item=>item.href.includes('are_financial_markets_efficient.html')),'Research search is case-insensitive and includes summaries');
+  const input=query(research,'<img onerror="alert(1)">');
+  assert(!options(research).length && !research.querySelector('.public-search-popup img'),'Search input remains text');
+  assert(!research.querySelector('.public-search-empty').hidden,'No-match status is rendered');
+  query(research,'risk');
+  key(input,'ArrowDown');
+  assert(input.getAttribute('aria-activedescendant')===options(research)[0].id,'Arrow selects a result');
+  key(input,'Escape');
+  assert(input.getAttribute('aria-expanded')==='false','Escape dismisses results');
+  const weekly=await open('market-insights.html');
+  assert(weekly.querySelectorAll('.month-group').length===5 && weekly.querySelectorAll('.month-group[open]').length===1,'Five months, only latest open');
+  assert(weekly.querySelectorAll('.insight-card').length===22,'22 original Insight cards');
+  const w=query(weekly,'April 2026');
+  assert(options(weekly).length===4 && new Set(options(weekly).map(item=>item.href)).size===4,'Search finds every matching item in a collapsed group without duplicates');
+  weekly.querySelector('.month-group:last-child summary').click();
+  query(weekly,'2026.04.20');
+  assert(options(weekly).some(item=>item.href.includes('20260420.html')),'Dotted week searches work');
+  query(weekly,'');
+  assert(weekly.querySelectorAll('.month-group[open]').length===2,'Clearing search preserves group state');
+  assert(w.getAttribute('aria-expanded')==='false','Empty input restores the closed dropdown');
+  output.textContent='PASS · '+done.length+' checks\n'+done.join('\n');
+} catch (error) { output.textContent='FAIL · '+error.message+'\n'+done.join('\n'); }
+</script>
+</html>

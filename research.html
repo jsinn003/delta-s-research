@@ -159,6 +159,15 @@
     .article-date { margin-left: 0; }
   }
 </style>
+<link rel="stylesheet" href="assets/site-responsive.css">
+<script defer src="assets/site-nav.js"></script>
+<!-- brand-icons -->
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<!-- /brand-icons -->
+<link rel="stylesheet" href="assets/public-organization.css">
 </head>
 <body>
 
@@ -172,6 +181,7 @@
     <li><a href="education.html">Education</a></li>
     <li><a href="index.html#about">About</a></li>
     <li><a href="index.html#contact">Contact</a></li>
+    <li><a href="announcements/">Announcements</a></li>
   </ul>
 </nav>
 
@@ -189,7 +199,7 @@
     <input
       class="search-field"
       id="search"
-      type="text"
+      type="search"
       placeholder="Search research..."
       autocomplete="off"
       spellcheck="false"
@@ -197,20 +207,13 @@
     <div class="search-count" id="search-count"></div>
   </div>
 
+  <!-- cms:highlights --><!-- /cms:highlights -->
   <div class="article-section">
+    <h2 class="archive-heading">All Research</h2>
     <div id="article-list">
-      <a class="article-row" href="research/are_financial_markets_efficient.html" data-title="Are Financial Markets Efficient? A Discussion of the Efficient Markets Hypothesis (EMH)">
-        <span class="article-name">Are Financial Markets Efficient? A Discussion of the Efficient Markets Hypothesis (EMH)</span>
-        <span class="article-date">2026.04</span>
-      </a>
-      <a class="article-row" href="research/why-risk-is-not-volatility.html" data-title="Why Risk Is Not Volatility">
-        <span class="article-name">Why Risk Is Not Volatility</span>
-        <span class="article-date">2026.04</span>
-      </a>
-      <a class="article-row" href="research/ai-efficiency-and-the-illusion-of-stability.html" data-title="AI, Efficiency, and the Illusion of Stability">
-        <span class="article-name">AI, Efficiency, and the Illusion of Stability</span>
-        <span class="article-date">2026.04</span>
-      </a>
+      <!-- cms:listing --><a class="article-row" href="research/are_financial_markets_efficient.html" data-title="Are Financial Markets Efficient? A Discussion of the Efficient Markets Hypothesis (EMH)"><span class="article-name">Are Financial Markets Efficient? A Discussion of the Efficient Markets Hypothesis (EMH)</span><span class="article-date">2026.04</span></a>
+<a class="article-row" href="research/why-risk-is-not-volatility.html" data-title="Why Risk Is Not Volatility"><span class="article-name">Why Risk Is Not Volatility</span><span class="article-date">2026.04</span></a>
+<a class="article-row" href="research/ai-efficiency-and-the-illusion-of-stability.html" data-title="AI, Efficiency, and the Illusion of Stability"><span class="article-name">AI, Efficiency, and the Illusion of Stability</span><span class="article-date">2026.04</span></a><!-- /cms:listing -->
       <a class="article-row" href="#" data-title="Liquidity Regimes and the Illusion of Depth">
         <span class="article-name">Liquidity Regimes and the Illusion of Depth</span>
         <span class="article-date">2025.12</span>
@@ -232,7 +235,7 @@
         <span class="article-date">2025.08</span>
       </a>
     </div>
-    <div class="no-results" id="no-results">No research found matching your query.</div>
+
   </div>
 </div>
 
@@ -240,32 +243,7 @@
   <div class="footer-mark">© 2026 Delta S Research</div>
 </footer>
 
-<script>
-const searchInput = document.getElementById('search');
-const rows = document.querySelectorAll('#article-list .article-row');
-const noResults = document.getElementById('no-results');
-const searchCount = document.getElementById('search-count');
-const total = rows.length;
-
-searchInput.addEventListener('input', () => {
-  const q = searchInput.value.trim().toLowerCase();
-  let visible = 0;
-
-  rows.forEach(row => {
-    const title = row.getAttribute('data-title').toLowerCase();
-    const match = !q || title.includes(q);
-    row.classList.toggle('hidden', !match);
-    if (match) visible++;
-  });
-
-  noResults.style.display = visible === 0 ? 'block' : 'none';
-
-  if (q) {
-    searchCount.textContent = visible + ' of ' + total + ' articles';
-  } else {
-    searchCount.textContent = '';
-  }
-});
-</script>
+<script type="application/json" id="public-search-data"><!-- cms:search -->[{"path":"research/are_financial_markets_efficient.html","title":"Are Financial Markets Efficient? A Discussion of the Efficient Markets Hypothesis (EMH)","summary":"Market efficiency is a maintained outcome, not a given. While the Efficient Markets Hypothesis assumes fully informed prices, Sanford J. Grossman and Joseph Stiglitz show that some mispricing must exist to sustain it. In practice, limits to arbitrage and funding cause efficiency to fluctuate, especially during stress events like the Long-Term Capital Management collapse.","tags":[],"date":"2026-04","weekly":false,"group":"Research"},{"path":"research/why-risk-is-not-volatility.html","title":"Why Risk Is Not Volatility","summary":"Volatility describes the extent of price fluctuations, while risk concerns whether those fluctuations can be endured. Risk depends on how price movements combine with constraints such as leverage, liquidity, and funding, which can force liquidation before any possible recovery. Thus, low volatility should not be mistaken for safety; what matters is whether the system supporting the position can withstand stress.","tags":[],"date":"2026-04","weekly":false,"group":"Research"},{"path":"research/ai-efficiency-and-the-illusion-of-stability.html","title":"AI, Efficiency, and the Illusion of Stability","summary":"Artificial intelligence is being sold as a stabilizing force in financial markets. Faster processing, better risk detection, improved execution. All true. But incomplete. AI does not remove risk. It reshapes it. And in doing so, it pushes the system toward a familiar outcome: stability in normal times, fragility in stress.","tags":[],"date":"2026-04","weekly":false,"group":"Research"}]<!-- /cms:search --></script>
+<script defer src="assets/public-search.js"></script>
 </body>
 </html>

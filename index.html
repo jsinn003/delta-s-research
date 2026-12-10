@@ -448,6 +448,13 @@
     text-transform: uppercase; color: var(--faint);
   }
 
+  #announcements { padding-block: 42px 48px; }
+  #announcements .section-label { margin-bottom: 20px; }
+  #announcements .research-view-all { margin-top: 18px; }
+  @media (max-width: 768px) {
+    #announcements { padding-block: 30px 36px; }
+  }
+
   /* ── REVEAL ── */
   .reveal {
     opacity: 0; transform: translateY(16px);
@@ -479,6 +486,14 @@
     .hero-scroll-region { height: 380vh; }
   }
 </style>
+<link rel="stylesheet" href="assets/site-responsive.css">
+<script defer src="assets/site-nav.js"></script>
+<!-- brand-icons -->
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<!-- /brand-icons -->
 </head>
 <body>
 
@@ -492,6 +507,7 @@
     <li><a href="education.html">Education</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="#contact">Contact</a></li>
+    <li><a href="announcements/">Announcements</a></li>
   </ul>
 </nav>
 
@@ -615,7 +631,7 @@
     <div class="section-label reveal">Research</div>
     <div class="article-list reveal">
       <!-- Top 5 always visible -->
-      <a class="article-row" href="research/are_financial_markets_efficient.html">
+      <!-- cms:listing --><a class="article-row" href="research/are_financial_markets_efficient.html">
         <span class="article-name">Are Financial Markets Efficient? A Discussion of the Efficient Markets Hypothesis (EMH)</span>
         <span class="article-date">2026.04</span>
       </a>
@@ -626,7 +642,7 @@
       <a class="article-row" href="research/ai-efficiency-and-the-illusion-of-stability.html">
         <span class="article-name">AI, Efficiency, and the Illusion of Stability</span>
         <span class="article-date">2026.04</span>
-      </a>
+      </a><!-- /cms:listing -->
       <a class="article-row" href="#">
         <span class="article-name">Liquidity Regimes and the Illusion of Depth</span>
         <span class="article-date">2025.12</span>
@@ -769,6 +785,7 @@
       "We are not a traditional research team, and we welcome unsolicited inquiries. We are always open to new ideas, research collaborations, and partnership opportunities. If you have any research idea, no matter how small, please feel free to connect with us! However, please note that defamatory, spamming, or unreasonable requests will not be entertained."
     </p>
   </section>
+  <!-- cms:announcements --><section class="site-announcements" id="announcements" hidden></section><!-- /cms:announcements -->
 </div>
 
 <footer>

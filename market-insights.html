@@ -192,6 +192,15 @@
     .insight-card { padding: 32px 24px 36px; }
   }
 </style>
+<link rel="stylesheet" href="assets/site-responsive.css">
+<script defer src="assets/site-nav.js"></script>
+<!-- brand-icons -->
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<!-- /brand-icons -->
+<link rel="stylesheet" href="assets/public-organization.css">
 </head>
 <body>
 
@@ -205,6 +214,7 @@
     <li><a href="education.html">Education</a></li>
     <li><a href="index.html#about">About</a></li>
     <li><a href="index.html#contact">Contact</a></li>
+    <li><a href="announcements/">Announcements</a></li>
   </ul>
 </nav>
 
@@ -224,7 +234,7 @@
       <input
         class="search-field"
         id="search"
-        type="text"
+        type="search"
         placeholder="Title, topic, or keyword..."
         autocomplete="off"
         spellcheck="false"
@@ -234,252 +244,34 @@
   </div>
 
   <div class="insights-grid-wrap">
-    <div class="insights-grid" id="insights-grid">
+    <div class="monthly-archive" id="insights-grid">
 
       <!-- Add new weekly insights here — copy one .insight-card block per article -->
-      <a class="insight-card" href="insights/market-recap-20260824.html" data-title="Weekly Market Recap | Aug 24 - Aug 28, 2026: Proof of Demand, Price of Policy">
-        <div class="card-week">Week of 2026.08.24</div>
-        <div class="card-title">Weekly Market Recap | Aug 24 - Aug 28, 2026: Proof of Demand, Price of Policy</div>
-        <div class="card-tags">
-          <span class="card-tag">Volatility</span>
-          <span class="card-tag">Dollar</span>
-          <span class="card-tag">Fed</span>
-        </div>
-        <span class="card-arrow">↗</span>
-      </a>
-
-      <a class="insight-card" href="insights/market-recap-20260817.html" data-title="Weekly Market Recap | August 17 - August 21, 2026: Risk allocation: long-end pressure, retail selectivity, hard-asset demand">
-        <div class="card-week">Week of 2026.08.17</div>
-        <div class="card-title">Weekly Market Recap | August 17 - August 21, 2026: Risk allocation: long-end pressure, retail selectivity, hard-asset demand</div>
-        <div class="card-tags">
-          <span class="card-tag">Volatility</span>
-          <span class="card-tag">Equities</span>
-          <span class="card-tag">Options</span>
-        </div>
-        <span class="card-arrow">↗</span>
-      </a>
-
-      <a class="insight-card" href="insights/market-recap-20260810.html" data-title="Weekly Market Recap | Aug 10 - Aug 14, 2026: Disinflation Meets a Firmer Oil Tail: Policy Relief, Optical Scale, Long-End Resistance">
-        <div class="card-week">Week of 2026.08.10</div>
-        <div class="card-title">Weekly Market Recap | Aug 10 - Aug 14, 2026: Disinflation Meets a Firmer Oil Tail: Policy Relief, Optical Scale, Long-End Resistance</div>
-        <div class="card-tags">
-          <span class="card-tag">Volatility</span>
-          <span class="card-tag">Liquidity</span>
-          <span class="card-tag">Options</span>
-        </div>
-        <span class="card-arrow">↗</span>
-      </a>
-
-      <a class="insight-card" href="insights/market-recap-20260803.html" data-title="Weekly Market Recap | Aug 3 - Aug 7, 2026: Rate Relief Meets a Higher Earnings Bar: Jobs Repricing, AI Dispersion, Oil Normalization">
-        <div class="card-week">Week of 2026.08.03</div>
-        <div class="card-title">Weekly Market Recap | Aug 3 - Aug 7, 2026: Rate Relief Meets a Higher Earnings Bar: Jobs Repricing, AI Dispersion, Oil Normalization</div>
-        <div class="card-tags">
-          <span class="card-tag">Equities</span>
-          <span class="card-tag">Options</span>
-          <span class="card-tag">Dollar</span>
-        </div>
-        <span class="card-arrow">↗</span>
-      </a>
-
-      <a class="insight-card" href="insights/market-recap-20260727.html" data-title="Weekly Market Recap | July 27 - July 31, 2026: AI capex accountability: cash conversion, event dispersion, long-end repricing">
-        <div class="card-week">Week of 2026.07.27</div>
-        <div class="card-title">Weekly Market Recap | July 27 - July 31, 2026: AI capex accountability: cash conversion, event dispersion, long-end repricing</div>
-        <div class="card-tags">
-          <span class="card-tag">Volatility</span>
-          <span class="card-tag">Dollar</span>
-          <span class="card-tag">Fed</span>
-        </div>
-        <span class="card-arrow">↗</span>
-      </a>
-      
-      <a class="insight-card" href="insights/market-recap-20260720.html" data-title="Weekly Market Recap | July 20 - July 24, 2026: Earnings Dispersion: Tesla Drops, Semis Rebound, Crude Advances">
-        <div class="card-week">Week of 2026.07.20</div>
-        <div class="card-title">Weekly Market Recap | July 20 - July 24, 2026: Earnings Dispersion: Tesla Drops, Semis Rebound, Crude Advances</div>
-        <div class="card-tags">
-          <span class="card-tag">Volatility</span>
-          <span class="card-tag">Equities</span>
-          <span class="card-tag">Options</span>
-        </div>
-        <span class="card-arrow">↗</span>
-      </a>
-      
-      <a class="insight-card" href="insights/market-recap-20260713.html" data-title="Weekly Market Recap | July 13 - July 17, 2026: Capex hangover">
-        <div class="card-week">Week of 2026.07.13</div>
-        <div class="card-title">Weekly Market Recap | July 13 - July 17, 2026: Capex hangover</div>
-        <div class="card-tags">
-          <span class="card-tag">Equities</span>
-          <span class="card-tag">Liquidity</span>
-          <span class="card-tag">Options</span>
-        </div>
-        <span class="card-arrow">↗</span>
-      </a>
-      
-      <a class="insight-card" href="insights/market-recap-20260706.html" data-title="Weekly Market Recap | July 6 - July 10, 2026: Narrow leadership. META owns the tape. Chips whipsawed. Iran ceasefire cracks. VIX drifts to 15.">
-        <div class="card-week">Week of 2026.07.06</div>
-        <div class="card-title">Weekly Market Recap | July 6 - July 10, 2026: Narrow leadership. META owns the tape. Chips whipsawed. Iran ceasefire cracks. VIX drifts to 15.</div>
-        <div class="card-tags">
-          <span class="card-tag">Volatility</span>
-          <span class="card-tag">Equities</span>
-          <span class="card-tag">Options</span>
-        </div>
-        <span class="card-arrow">↗</span>
-      </a>
-      
-      <a class="insight-card" href="insights/market-recap-20260629.html" data-title="Weekly Market Recap | June 29 - July 2, 2026: Dow ATH. Chips Crash. Quarter-End Rebalance Runs the Tape.">
-        <div class="card-week">Week of 2026.06.29</div>
-        <div class="card-title">Weekly Market Recap | June 29 - July 2, 2026: Dow ATH. Chips Crash. Quarter-End Rebalance Runs the Tape.</div>
-        <div class="card-tags">
-          <span class="card-tag">Volatility</span>
-          <span class="card-tag">Liquidity</span>
-          <span class="card-tag">Fed</span>
-        </div>
-        <span class="card-arrow">↗</span>
-      </a>
-      
-      <a class="insight-card" href="insights/market-recap-20260622.html" data-title="Weekly Market Recap | June 22 - June 26, 2026: Stealth liquidity, no shelter. Tech split in two. The dispersion regime arrived.">
-        <div class="card-week">Week of 2026.06.22</div>
-        <div class="card-title">Weekly Market Recap | June 22 - June 26, 2026: Stealth liquidity, no shelter. Tech split in two. The dispersion regime arrived.</div>
-        <div class="card-tags">
-          <span class="card-tag">Volatility</span>
-          <span class="card-tag">Options</span>
-        </div>
-        <span class="card-arrow">↗</span>
-      </a>
-      
-      <a class="insight-card" href="insights/market-recap-20260615.html" data-title="Weekly Market Recap | June 15 - June 18, 2026: Hawkish Warsh; Iran Deal; Oil Cracked.">
-        <div class="card-week">Week of 2026.06.15</div>
-        <div class="card-title">Weekly Market Recap | June 15 - June 18, 2026: Hawkish Warsh; Iran Deal; Oil Cracked.</div>
-        <div class="card-tags">
-          <span class="card-tag">Options</span>
-          <span class="card-tag">Fed</span>
-        </div>
-        <span class="card-arrow">↗</span>
-      </a>
-      
-      <a class="insight-card" href="insights/market-recap-20260608.html" data-title="Weekly Market Recap | June 8 - June 12, 2026: V-Shape Week; Chips Lead; FOMC Sets Up Hot.">
-        <div class="card-week">Week of 2026.06.08</div>
-        <div class="card-title">Weekly Market Recap | June 8 - June 12, 2026: V-Shape Week; Chips Lead; FOMC Sets Up Hot.</div>
-        <div class="card-tags">
-          <span class="card-tag">Volatility</span>
-          <span class="card-tag">Options</span>
-          <span class="card-tag">Fed</span>
-        </div>
-        <span class="card-arrow">↗</span>
-      </a>
-      
-      <a class="insight-card" href="insights/market-recap-20260601.html" data-title="Weekly Market Recap | June 1 - June 5, 2026: The Streak Breaks. NFP Reprices Cuts. Vol Surface Wakes Up.">
-        <div class="card-week">Week of 2026.06.01</div>
-        <div class="card-title">Weekly Market Recap | June 1 - June 5, 2026: The Streak Breaks. NFP Reprices Cuts. Vol Surface Wakes Up.</div>
-        <div class="card-tags">
-          <span class="card-tag">Volatility</span>
-          <span class="card-tag">Options</span>
-          <span class="card-tag">Fed</span>
-        </div>
-        <span class="card-arrow">↗</span>
-      </a>
-      
-      <a class="insight-card" href="insights/market-recap-20260526.html" data-title="Weekly Market Recap | May 26 – May 29, 2026: Ninth Up, Peace Trade, DELL Pays the Tape">
-        <div class="card-week">Week of 2026.05.26</div>
-        <div class="card-title">Weekly Market Recap | May 26 – May 29, 2026: Ninth Up, Peace Trade, DELL Pays the Tape</div>
-        <div class="card-tags">
-          <span class="card-tag">Volatility</span>
-          <span class="card-tag">Options</span>
-          <span class="card-tag">Fed</span>
-        </div>
-        <span class="card-arrow">↗</span>
-      </a>
-      
-      <a class="insight-card" href="insights/market-recap-20260518.html" data-title="Weekly Market Recap | May 18 - May 22, 2026: Buying the Bid, Selling the Vol">
-        <div class="card-week">Week of 2026.05.18</div>
-        <div class="card-title">Weekly Market Recap | May 18 - May 22, 2026: Buying the Bid, Selling the Vol</div>
-        <div class="card-tags">
-          <span class="card-tag">Volatility</span>
-          <span class="card-tag">Options</span>
-        </div>
-        <span class="card-arrow">↗</span>
-      </a>
-      
-      <a class="insight-card" href="insights/market-recap-20260511.html" data-title="Weekly Market Recap | May 11 - May 15, 2026: The Handoff">
-        <div class="card-week">Week of 2026.05.11</div>
-        <div class="card-title">Weekly Market Recap | May 11 - May 15, 2026: The Handoff</div>
-        <div class="card-tags">
-          <span class="card-tag">Volatility</span>
-          <span class="card-tag">Options</span>
-          <span class="card-tag">Fed</span>
-          <span class="card-tag">CTA</span>
-        </div>
-        <span class="card-arrow">↗</span>
-      </a>
-      
-      <a class="insight-card" href="insights/market-recap-20260504.html" data-title="Weekly Market Recap | May 4 - May 8, 2026: AI Bottlenecks Become the Trade">
-        <div class="card-week">Week of 2026.05.04</div>
-        <div class="card-title">Weekly Market Recap | May 4 - May 8, 2026: AI Bottlenecks Become the Trade</div>
-        <div class="card-tags">
-          <span class="card-tag">Options</span>
-          <span class="card-tag">Dollar</span>
-          <span class="card-tag">Fed</span>
-        </div>
-        <span class="card-arrow">↗</span>
-      </a>
-      
-      <a class="insight-card" href="insights/market-recap-20260427.html" data-title="Weekly Market Recap | Apr 27 - May 1, 2026: Compression Without Resolution">
-        <div class="card-week">Week of 2026.04.27</div>
-        <div class="card-title">Weekly Market Recap | Apr 27 - May 1, 2026: Compression Without Resolution</div>
-        <div class="card-tags">
-          <span class="card-tag">Volatility</span>
-          <span class="card-tag">Options</span>
-          <span class="card-tag">Dollar</span>
-          <span class="card-tag">Fed</span>
-        </div>
-        <span class="card-arrow">↗</span>
-      </a>
-      
-      <a class="insight-card" href="insights/market-recap-20260420.html" data-title="Weekly Market Recap | Apr 20 - Apr 24, 2026: The Tape That Refused to Break">
-        <div class="card-week">Week of 2026.04.20</div>
-        <div class="card-title">Weekly Market Recap | Apr 20 - Apr 24, 2026: The Tape That Refused to Break</div>
-        <div class="card-tags">
-          <span class="card-tag">Volatility</span>
-          <span class="card-tag">Liquidity</span>
-          <span class="card-tag">Options</span>
-        </div>
-        <span class="card-arrow">↗</span>
-      </a>
-      
-      <a class="insight-card" href="insights/market-recap-20260413.html" data-title="Weekly Market Recap | Apr 13 - Apr 17, 2026: The Post-Ceasefire Paradox">
-        <div class="card-week">Week of 2026.04.13</div>
-        <div class="card-title">Weekly Market Recap | Apr 13 - Apr 17, 2026: The Post-Ceasefire Paradox</div>
-        <div class="card-tags">
-          <span class="card-tag">Volatility</span>
-          <span class="card-tag">Equities</span>
-          <span class="card-tag">Options</span>
-          <span class="card-tag">CTA</span>
-        </div>
-        <span class="card-arrow">↗</span>
-      </a>
-      
-      <a class="insight-card" href="insights/market-recap-20260406.html" data-title="Weekly Market Recap | Apr 6 – Apr 10, 2026: The Ceasefire Effect">
-        <div class="card-week">Week of 2026.04.06</div>
-        <div class="card-title">Weekly Market Recap | Apr 6 – Apr 10, 2026: The Ceasefire Effect</div>
-        <div class="card-tags">
-          <span class="card-tag">Volatility</span>
-          <span class="card-tag">Options</span>
-          <span class="card-tag">Fed</span>
-        </div>
-        <span class="card-arrow">↗</span>
-      </a>
-      
-      <a class="insight-card" href="insights/market-recap-20260330.html" data-title="Weekly Market Recap | Mar 30 – Apr 2, 2026: Selling Volatility, Not Direction">
-        <div class="card-week">Week of 2026.03.30</div>
-        <div class="card-title">Weekly Market Recap | Mar 30 – Apr 2, 2026: Selling Volatility, Not Direction</div>
-        <div class="card-tags">
-          <span class="card-tag">Volatility</span>
-          <span class="card-tag">Options</span>
-        </div>
-        <span class="card-arrow">↗</span>
-      </a>
+      <!-- cms:listing --><details class="month-group" open><summary><span>August 2026</span><small>5 insights</small></summary><div class="insights-grid"><a class="insight-card" href="insights/market-recap-20260824.html" data-title="Weekly Market Recap | Aug 24 - Aug 28, 2026: Proof of Demand, Price of Policy"><div class="card-week">Week of 2026.08.24</div><div class="card-title">Weekly Market Recap | Aug 24 - Aug 28, 2026: Proof of Demand, Price of Policy</div><div class="card-tags"><span class="card-tag">Volatility</span><span class="card-tag">Dollar</span><span class="card-tag">Fed</span></div><span class="card-arrow">↗</span></a>
+<a class="insight-card" href="insights/market-recap-20260817.html" data-title="Weekly Market Recap | August 17 - August 21, 2026: Risk allocation: long-end pressure, retail selectivity, hard-asset demand"><div class="card-week">Week of 2026.08.17</div><div class="card-title">Weekly Market Recap | August 17 - August 21, 2026: Risk allocation: long-end pressure, retail selectivity, hard-asset demand</div><div class="card-tags"><span class="card-tag">Volatility</span><span class="card-tag">Equities</span><span class="card-tag">Options</span></div><span class="card-arrow">↗</span></a>
+<a class="insight-card" href="insights/market-recap-20260810.html" data-title="Weekly Market Recap | Aug 10 - Aug 14, 2026: Disinflation Meets a Firmer Oil Tail: Policy Relief, Optical Scale, Long-End Resistance"><div class="card-week">Week of 2026.08.10</div><div class="card-title">Weekly Market Recap | Aug 10 - Aug 14, 2026: Disinflation Meets a Firmer Oil Tail: Policy Relief, Optical Scale, Long-End Resistance</div><div class="card-tags"><span class="card-tag">Volatility</span><span class="card-tag">Liquidity</span><span class="card-tag">Options</span></div><span class="card-arrow">↗</span></a>
+<a class="insight-card" href="insights/market-recap-20260803.html" data-title="Weekly Market Recap | Aug 3 - Aug 7, 2026: Rate Relief Meets a Higher Earnings Bar: Jobs Repricing, AI Dispersion, Oil Normalization"><div class="card-week">Week of 2026.08.03</div><div class="card-title">Weekly Market Recap | Aug 3 - Aug 7, 2026: Rate Relief Meets a Higher Earnings Bar: Jobs Repricing, AI Dispersion, Oil Normalization</div><div class="card-tags"><span class="card-tag">Equities</span><span class="card-tag">Options</span><span class="card-tag">Dollar</span></div><span class="card-arrow">↗</span></a>
+<a class="insight-card" href="insights/market-recap-20260727.html" data-title="Weekly Market Recap | July 27 - July 31, 2026: AI capex accountability: cash conversion, event dispersion, long-end repricing"><div class="card-week">Week of 2026.07.27</div><div class="card-title">Weekly Market Recap | July 27 - July 31, 2026: AI capex accountability: cash conversion, event dispersion, long-end repricing</div><div class="card-tags"><span class="card-tag">Volatility</span><span class="card-tag">Dollar</span><span class="card-tag">Fed</span></div><span class="card-arrow">↗</span></a></div></details>
+<details class="month-group"><summary><span>July 2026</span><small>4 insights</small></summary><div class="insights-grid"><a class="insight-card" href="insights/market-recap-20260720.html" data-title="Weekly Market Recap | July 20 - July 24, 2026: Earnings Dispersion: Tesla Drops, Semis Rebound, Crude Advances"><div class="card-week">Week of 2026.07.20</div><div class="card-title">Weekly Market Recap | July 20 - July 24, 2026: Earnings Dispersion: Tesla Drops, Semis Rebound, Crude Advances</div><div class="card-tags"><span class="card-tag">Volatility</span><span class="card-tag">Equities</span><span class="card-tag">Options</span></div><span class="card-arrow">↗</span></a>
+<a class="insight-card" href="insights/market-recap-20260713.html" data-title="Weekly Market Recap | July 13 - July 17, 2026: Capex hangover"><div class="card-week">Week of 2026.07.13</div><div class="card-title">Weekly Market Recap | July 13 - July 17, 2026: Capex hangover</div><div class="card-tags"><span class="card-tag">Equities</span><span class="card-tag">Liquidity</span><span class="card-tag">Options</span></div><span class="card-arrow">↗</span></a>
+<a class="insight-card" href="insights/market-recap-20260706.html" data-title="Weekly Market Recap | July 6 - July 10, 2026: Narrow leadership. META owns the tape. Chips whipsawed. Iran ceasefire cracks. VIX drifts to 15."><div class="card-week">Week of 2026.07.06</div><div class="card-title">Weekly Market Recap | July 6 - July 10, 2026: Narrow leadership. META owns the tape. Chips whipsawed. Iran ceasefire cracks. VIX drifts to 15.</div><div class="card-tags"><span class="card-tag">Volatility</span><span class="card-tag">Equities</span><span class="card-tag">Options</span></div><span class="card-arrow">↗</span></a>
+<a class="insight-card" href="insights/market-recap-20260629.html" data-title="Weekly Market Recap | June 29 - July 2, 2026: Dow ATH. Chips Crash. Quarter-End Rebalance Runs the Tape."><div class="card-week">Week of 2026.06.29</div><div class="card-title">Weekly Market Recap | June 29 - July 2, 2026: Dow ATH. Chips Crash. Quarter-End Rebalance Runs the Tape.</div><div class="card-tags"><span class="card-tag">Volatility</span><span class="card-tag">Liquidity</span><span class="card-tag">Fed</span></div><span class="card-arrow">↗</span></a></div></details>
+<details class="month-group"><summary><span>June 2026</span><small>4 insights</small></summary><div class="insights-grid"><a class="insight-card" href="insights/market-recap-20260622.html" data-title="Weekly Market Recap | June 22 - June 26, 2026: Stealth liquidity, no shelter. Tech split in two. The dispersion regime arrived."><div class="card-week">Week of 2026.06.22</div><div class="card-title">Weekly Market Recap | June 22 - June 26, 2026: Stealth liquidity, no shelter. Tech split in two. The dispersion regime arrived.</div><div class="card-tags"><span class="card-tag">Volatility</span><span class="card-tag">Options</span></div><span class="card-arrow">↗</span></a>
+<a class="insight-card" href="insights/market-recap-20260615.html" data-title="Weekly Market Recap | June 15 - June 18, 2026: Hawkish Warsh; Iran Deal; Oil Cracked."><div class="card-week">Week of 2026.06.15</div><div class="card-title">Weekly Market Recap | June 15 - June 18, 2026: Hawkish Warsh; Iran Deal; Oil Cracked.</div><div class="card-tags"><span class="card-tag">Options</span><span class="card-tag">Fed</span></div><span class="card-arrow">↗</span></a>
+<a class="insight-card" href="insights/market-recap-20260608.html" data-title="Weekly Market Recap | June 8 - June 12, 2026: V-Shape Week; Chips Lead; FOMC Sets Up Hot."><div class="card-week">Week of 2026.06.08</div><div class="card-title">Weekly Market Recap | June 8 - June 12, 2026: V-Shape Week; Chips Lead; FOMC Sets Up Hot.</div><div class="card-tags"><span class="card-tag">Volatility</span><span class="card-tag">Options</span><span class="card-tag">Fed</span></div><span class="card-arrow">↗</span></a>
+<a class="insight-card" href="insights/market-recap-20260601.html" data-title="Weekly Market Recap | June 1 - June 5, 2026: The Streak Breaks. NFP Reprices Cuts. Vol Surface Wakes Up."><div class="card-week">Week of 2026.06.01</div><div class="card-title">Weekly Market Recap | June 1 - June 5, 2026: The Streak Breaks. NFP Reprices Cuts. Vol Surface Wakes Up.</div><div class="card-tags"><span class="card-tag">Volatility</span><span class="card-tag">Options</span><span class="card-tag">Fed</span></div><span class="card-arrow">↗</span></a></div></details>
+<details class="month-group"><summary><span>May 2026</span><small>5 insights</small></summary><div class="insights-grid"><a class="insight-card" href="insights/market-recap-20260526.html" data-title="Weekly Market Recap | May 26 – May 29, 2026: Ninth Up, Peace Trade, DELL Pays the Tape"><div class="card-week">Week of 2026.05.26</div><div class="card-title">Weekly Market Recap | May 26 – May 29, 2026: Ninth Up, Peace Trade, DELL Pays the Tape</div><div class="card-tags"><span class="card-tag">Volatility</span><span class="card-tag">Options</span><span class="card-tag">Fed</span></div><span class="card-arrow">↗</span></a>
+<a class="insight-card" href="insights/market-recap-20260518.html" data-title="Weekly Market Recap | May 18 - May 22, 2026: Buying the Bid, Selling the Vol"><div class="card-week">Week of 2026.05.18</div><div class="card-title">Weekly Market Recap | May 18 - May 22, 2026: Buying the Bid, Selling the Vol</div><div class="card-tags"><span class="card-tag">Volatility</span><span class="card-tag">Options</span></div><span class="card-arrow">↗</span></a>
+<a class="insight-card" href="insights/market-recap-20260511.html" data-title="Weekly Market Recap | May 11 - May 15, 2026: The Handoff"><div class="card-week">Week of 2026.05.11</div><div class="card-title">Weekly Market Recap | May 11 - May 15, 2026: The Handoff</div><div class="card-tags"><span class="card-tag">Volatility</span><span class="card-tag">Options</span><span class="card-tag">Fed</span><span class="card-tag">CTA</span></div><span class="card-arrow">↗</span></a>
+<a class="insight-card" href="insights/market-recap-20260504.html" data-title="Weekly Market Recap | May 4 - May 8, 2026: AI Bottlenecks Become the Trade"><div class="card-week">Week of 2026.05.04</div><div class="card-title">Weekly Market Recap | May 4 - May 8, 2026: AI Bottlenecks Become the Trade</div><div class="card-tags"><span class="card-tag">Options</span><span class="card-tag">Dollar</span><span class="card-tag">Fed</span></div><span class="card-arrow">↗</span></a>
+<a class="insight-card" href="insights/market-recap-20260427.html" data-title="Weekly Market Recap | Apr 27 - May 1, 2026: Compression Without Resolution"><div class="card-week">Week of 2026.04.27</div><div class="card-title">Weekly Market Recap | Apr 27 - May 1, 2026: Compression Without Resolution</div><div class="card-tags"><span class="card-tag">Volatility</span><span class="card-tag">Options</span><span class="card-tag">Dollar</span><span class="card-tag">Fed</span></div><span class="card-arrow">↗</span></a></div></details>
+<details class="month-group"><summary><span>April 2026</span><small>4 insights</small></summary><div class="insights-grid"><a class="insight-card" href="insights/market-recap-20260420.html" data-title="Weekly Market Recap | Apr 20 - Apr 24, 2026: The Tape That Refused to Break"><div class="card-week">Week of 2026.04.20</div><div class="card-title">Weekly Market Recap | Apr 20 - Apr 24, 2026: The Tape That Refused to Break</div><div class="card-tags"><span class="card-tag">Volatility</span><span class="card-tag">Liquidity</span><span class="card-tag">Options</span></div><span class="card-arrow">↗</span></a>
+<a class="insight-card" href="insights/market-recap-20260413.html" data-title="Weekly Market Recap | Apr 13 - Apr 17, 2026: The Post-Ceasefire Paradox"><div class="card-week">Week of 2026.04.13</div><div class="card-title">Weekly Market Recap | Apr 13 - Apr 17, 2026: The Post-Ceasefire Paradox</div><div class="card-tags"><span class="card-tag">Volatility</span><span class="card-tag">Equities</span><span class="card-tag">Options</span><span class="card-tag">CTA</span></div><span class="card-arrow">↗</span></a>
+<a class="insight-card" href="insights/market-recap-20260406.html" data-title="Weekly Market Recap | Apr 6 – Apr 10, 2026: The Ceasefire Effect"><div class="card-week">Week of 2026.04.06</div><div class="card-title">Weekly Market Recap | Apr 6 – Apr 10, 2026: The Ceasefire Effect</div><div class="card-tags"><span class="card-tag">Volatility</span><span class="card-tag">Options</span><span class="card-tag">Fed</span></div><span class="card-arrow">↗</span></a>
+<a class="insight-card" href="insights/market-recap-20260330.html" data-title="Weekly Market Recap | Mar 30 – Apr 2, 2026: Selling Volatility, Not Direction"><div class="card-week">Week of 2026.03.30</div><div class="card-title">Weekly Market Recap | Mar 30 – Apr 2, 2026: Selling Volatility, Not Direction</div><div class="card-tags"><span class="card-tag">Volatility</span><span class="card-tag">Options</span></div><span class="card-arrow">↗</span></a></div></details><!-- /cms:listing -->
 
       <!-- No-results placeholder -->
-      <div class="no-results" id="no-results">No insights found matching your search.</div>
+
     </div>
   </div>
 </div>
@@ -488,36 +280,7 @@
   <div class="footer-mark">© 2026 Delta S Research</div>
 </footer>
 
-<script>
-const searchInput = document.getElementById('search');
-const cards = document.querySelectorAll('#insights-grid .insight-card');
-const noResults = document.getElementById('no-results');
-const resultsMeta = document.getElementById('results-meta');
-const total = cards.length;
-
-searchInput.addEventListener('input', () => {
-  const q = searchInput.value.trim().toLowerCase();
-  let visible = 0;
-
-  cards.forEach(card => {
-    const title = card.getAttribute('data-title').toLowerCase();
-    const match = !q || title.includes(q);
-    card.classList.toggle('hidden', !match);
-    if (match) visible++;
-  });
-
-  const none = visible === 0;
-  noResults.classList.toggle('visible', none);
-
-  if (q) {
-    resultsMeta.textContent = visible + ' of ' + total + ' insights';
-  } else {
-    resultsMeta.textContent = total + ' insights';
-  }
-});
-
-// Show total on load
-resultsMeta.textContent = total + ' insights';
-</script>
+<script type="application/json" id="public-search-data"><!-- cms:search -->[{"path":"insights/market-recap-20260824.html","title":"Weekly Market Recap | Aug 24 - Aug 28, 2026: Proof of Demand, Price of Policy","summary":"","tags":["Volatility","Dollar","Fed"],"date":"2026-08-24","weekly":true,"group":"August 2026"},{"path":"insights/market-recap-20260817.html","title":"Weekly Market Recap | August 17 - August 21, 2026: Risk allocation: long-end pressure, retail selectivity, hard-asset demand","summary":"","tags":["Volatility","Equities","Options"],"date":"2026-08-17","weekly":true,"group":"August 2026"},{"path":"insights/market-recap-20260810.html","title":"Weekly Market Recap | Aug 10 - Aug 14, 2026: Disinflation Meets a Firmer Oil Tail: Policy Relief, Optical Scale, Long-End Resistance","summary":"","tags":["Volatility","Liquidity","Options"],"date":"2026-08-10","weekly":true,"group":"August 2026"},{"path":"insights/market-recap-20260803.html","title":"Weekly Market Recap | Aug 3 - Aug 7, 2026: Rate Relief Meets a Higher Earnings Bar: Jobs Repricing, AI Dispersion, Oil Normalization","summary":"","tags":["Equities","Options","Dollar"],"date":"2026-08-03","weekly":true,"group":"August 2026"},{"path":"insights/market-recap-20260727.html","title":"Weekly Market Recap | July 27 - July 31, 2026: AI capex accountability: cash conversion, event dispersion, long-end repricing","summary":"","tags":["Volatility","Dollar","Fed"],"date":"2026-07-27","weekly":true,"group":"August 2026"},{"path":"insights/market-recap-20260720.html","title":"Weekly Market Recap | July 20 - July 24, 2026: Earnings Dispersion: Tesla Drops, Semis Rebound, Crude Advances","summary":"","tags":["Volatility","Equities","Options"],"date":"2026-07-20","weekly":true,"group":"July 2026"},{"path":"insights/market-recap-20260713.html","title":"Weekly Market Recap | July 13 - July 17, 2026: Capex hangover","summary":"","tags":["Equities","Liquidity","Options"],"date":"2026-07-13","weekly":true,"group":"July 2026"},{"path":"insights/market-recap-20260706.html","title":"Weekly Market Recap | July 6 - July 10, 2026: Narrow leadership. META owns the tape. Chips whipsawed. Iran ceasefire cracks. VIX drifts to 15.","summary":"The dollar's reserve status is not a passive condition. It is actively maintained — through military posture, debt absorption, and the quiet suppression of competing settlement mechanisms. We examine what that maintenance costs, and what happens when the bill comes due.","tags":["Volatility","Equities","Options"],"date":"2026-07-06","weekly":true,"group":"July 2026"},{"path":"insights/market-recap-20260629.html","title":"Weekly Market Recap | June 29 - July 2, 2026: Dow ATH. Chips Crash. Quarter-End Rebalance Runs the Tape.","summary":"","tags":["Volatility","Liquidity","Fed"],"date":"2026-06-29","weekly":true,"group":"July 2026"},{"path":"insights/market-recap-20260622.html","title":"Weekly Market Recap | June 22 - June 26, 2026: Stealth liquidity, no shelter. Tech split in two. The dispersion regime arrived.","summary":"","tags":["Volatility","Options"],"date":"2026-06-22","weekly":true,"group":"June 2026"},{"path":"insights/market-recap-20260615.html","title":"Weekly Market Recap | June 15 - June 18, 2026: Hawkish Warsh; Iran Deal; Oil Cracked.","summary":"","tags":["Options","Fed"],"date":"2026-06-15","weekly":true,"group":"June 2026"},{"path":"insights/market-recap-20260608.html","title":"Weekly Market Recap | June 8 - June 12, 2026: V-Shape Week; Chips Lead; FOMC Sets Up Hot.","summary":"","tags":["Volatility","Options","Fed"],"date":"2026-06-08","weekly":true,"group":"June 2026"},{"path":"insights/market-recap-20260601.html","title":"Weekly Market Recap | June 1 - June 5, 2026: The Streak Breaks. NFP Reprices Cuts. Vol Surface Wakes Up.","summary":"","tags":["Volatility","Options","Fed"],"date":"2026-06-01","weekly":true,"group":"June 2026"},{"path":"insights/market-recap-20260526.html","title":"Weekly Market Recap | May 26 – May 29, 2026: Ninth Up, Peace Trade, DELL Pays the Tape","summary":"","tags":["Volatility","Options","Fed"],"date":"2026-05-26","weekly":true,"group":"May 2026"},{"path":"insights/market-recap-20260518.html","title":"Weekly Market Recap | May 18 - May 22, 2026: Buying the Bid, Selling the Vol","summary":"The Dow set a record. The household set a 74-year low. Eight weeks up. NVDA beat and the vol got sold. This is a tape paying you to be short body and long tails.","tags":["Volatility","Options"],"date":"2026-05-18","weekly":true,"group":"May 2026"},{"path":"insights/market-recap-20260511.html","title":"Weekly Market Recap | May 11 - May 15, 2026: The Handoff","summary":"Equities printed fresh records into Thursday. Friday gave it all back. Powell handed the Fed to Warsh on the worst inflation print in three years, the 30Y broke 5% at auction for the first time since 2007, and the 10Y closed at a one-year high. Weekly net was deceptively quiet. The week's story was the bond market.","tags":["Volatility","Options","Fed","CTA"],"date":"2026-05-11","weekly":true,"group":"May 2026"},{"path":"insights/market-recap-20260504.html","title":"Weekly Market Recap | May 4 - May 8, 2026: AI Bottlenecks Become the Trade","summary":"Risk assets extended the rally, but the macro setup was not as clean as the index move suggested. SPX gained 2.3%, NDX rose 4.5% and closed above 26,000 for the first time, while the Dow was flat. This was the market’s sixth straight weekly gain, but breadth stayed narrow. Tech and semis carried the tape, while energy and materials lagged.","tags":["Options","Dollar","Fed"],"date":"2026-05-04","weekly":true,"group":"May 2026"},{"path":"insights/market-recap-20260427.html","title":"Weekly Market Recap | Apr 27 - May 1, 2026: Compression Without Resolution","summary":"A week defined by a fragmenting Fed, record chip sector returns, and a stagflation print the market chose to ignore.","tags":["Volatility","Options","Dollar","Fed"],"date":"2026-04-27","weekly":true,"group":"May 2026"},{"path":"insights/market-recap-20260420.html","title":"Weekly Market Recap | Apr 20 - Apr 24, 2026: The Tape That Refused to Break","summary":"The S&P closed +0.55% on the week at 7,165.08. The Nasdaq added 1.5% to 24,836.60. Both closed at fresh records. Underneath, every risk we flagged last week got tested, and the surface absorbed them.","tags":["Volatility","Liquidity","Options"],"date":"2026-04-20","weekly":true,"group":"April 2026"},{"path":"insights/market-recap-20260413.html","title":"Weekly Market Recap | Apr 13 - Apr 17, 2026: The Post-Ceasefire Paradox","summary":"Record highs, VIX below 20, a ceasefire to close the week. On paper, risk-on. Below the surface, the vol surface flattened to where short premium no longer sells at a fair price.","tags":["Volatility","Equities","Options","CTA"],"date":"2026-04-13","weekly":true,"group":"April 2026"},{"path":"insights/market-recap-20260406.html","title":"Weekly Market Recap | Apr 6 – Apr 10, 2026: The Ceasefire Effect","summary":"The week was defined by two days of near silence and three days of uncertainty following the ceasefire.","tags":["Volatility","Options","Fed"],"date":"2026-04-06","weekly":true,"group":"April 2026"},{"path":"insights/market-recap-20260330.html","title":"Weekly Market Recap | Mar 30 – Apr 2, 2026: Selling Volatility, Not Direction","summary":"The Easter-shortened week only gave us four trading days, but volatility was anything but quiet.","tags":["Volatility","Options"],"date":"2026-03-30","weekly":true,"group":"April 2026"}]<!-- /cms:search --></script>
+<script defer src="assets/public-search.js"></script>
 </body>
 </html>

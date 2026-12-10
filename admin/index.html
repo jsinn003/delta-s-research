@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.github.com; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Content Manager · Delta S Research</title>
+<link rel="stylesheet" href="./admin.css">
+<script defer src="../assets/article-charts.js"></script>
+<script type="module" src="./app.mjs"></script>
+<!-- brand-icons -->
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+<!-- /brand-icons -->
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../"><img src="../assets/brand-mark.png" alt="" width="42" height="42"><span>Delta S Research</span></a>
+  <span class="environment"><i aria-hidden="true"></i> Local Simulation</span>
+  <button id="admin-menu" type="button" aria-expanded="false" aria-controls="sidebar">Menu</button>
+</header>
+<div class="workspace">
+<aside id="sidebar">
+  <nav id="sections" aria-label="Admin sections"></nav>
+  <div class="sidebar-foot"><a href="../">View local website <span aria-hidden="true">↗</span></a></div>
+</aside>
+<main id="main"><p role="status" class="loading-state">Loading local content…</p></main>
+</div>
+<div id="notice" role="status" aria-live="polite"></div>
+</body>
+</html>

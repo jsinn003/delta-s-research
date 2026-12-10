@@ -1,0 +1,116 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Phase 2.2 browser checks</title>
+<link rel="stylesheet" href="/admin/admin.css">
+<h1>Phase 2.2 browser checks</h1><pre id="result">Running…</pre><main id="fixture"></main>
+<script type="module">
+import { visualEditor } from '/admin/editor.mjs';
+const report=document.querySelector('#result'), host=document.querySelector('#fixture'), checks=[];
+const assert=(condition,message)=>{if(!condition)throw new Error(message);checks.push(message);};
+const buttons=(context=host)=>[...context.querySelectorAll('button')];
+const click=(label,context=host)=>buttons(context).find(button=>button.textContent===label || button.getAttribute('aria-label')===label).click();
+const items=(tag)=>[...host.querySelectorAll(tag+'.nested-list-edit > li > .list-item > .editable')];
+const key=(node,key,more={})=>node.dispatchEvent(new KeyboardEvent('keydown',{bubbles:true,cancelable:true,key,...more}));
+function atEnd(node) {
+  node.focus();
+  const selection=window.getSelection();
+  selection.selectAllChildren(node);selection.collapseToEnd();
+}
+function paste(node,{text='',html=''}){
+  atEnd(node);
+  const data=new DataTransfer();
+  if(text)data.setData('text/plain',text);
+  if(html)data.setData('text/html',html);
+  node.dispatchEvent(new ClipboardEvent('paste',{clipboardData:data,bubbles:true,cancelable:true}));
+}
+const model={path:'research/fixture.html',category:'research',html:'<article class="article-body"><p>Before</p><ul class="bullet-list"><li><strong>First bullet</strong></li></ul><ol class="numbered-list"><li>First number</li><li>Second number</li></ol><p>After</p></article>'};
+const original=model.html;
+visualEditor(host,model,()=>{},()=>({paths:[],data:{}}));
+try {
+  model.flush();
+  assert(original===model.html,'Opening and saving untouched list source preserves bytes');
+  click('+ Add list item',host.querySelector('.content-block:has(> ul)'));
+  assert(items('ul').length===2 && document.activeElement===items('ul').at(-1),'Add button focuses the new bullet');
+  paste(items('ul').at(-1),{text:'Second bullet\nThird bullet\nFourth bullet'});
+  assert(items('ul').length===4 && model.html.includes('Second bullet</li><li>Third bullet</li><li>Fourth bullet</li>'),'Multiline plain text stays in one bullet list');
+  click('Undo');
+  assert(items('ul').length===2 && !model.html.includes('Second bullet'),'A multiline paste is one undo step');
+  click('Redo');
+  assert(items('ul').length===4,'Redo restores pasted bullets');
+  const number=items('ol').at(-1);
+  atEnd(number);
+  key(number,'Enter');
+  assert(items('ol').length===3 && document.activeElement===items('ol').at(-1),'Enter adds the next numbered item and focuses it');
+  paste(items('ol').at(-1),{html:'<ul><li><em>Third number</em><ul><li><mark>Nested highlight</mark> <a href="/research.html">Source</a></li></ul></li><li>Fourth number</li></ul>'});
+  assert(/<em>Third number<\/em><ul><li><mark>Nested highlight<\/mark> <a href="\/research.html">Source<\/a>/.test(model.html),'Pasted lists preserve mixed nesting, links and rich formatting');
+  const second=items('ol')[1];
+  atEnd(second);key(second,'Enter',{shiftKey:true});model.flush();
+  assert(model.html.includes('Second number<br>') && items('ol').length===4,'Shift + Enter inserts a line break without adding an item');
+  assert(getComputedStyle(host.querySelector('ol.nested-list-edit')).listStyleType==='decimal','Ordered markers are native consecutive numbers');
+  assert(getComputedStyle(host.querySelector('ul.nested-list-edit')).listStyleType==='disc','Bullets have visible native markers');
+  const box=host.querySelector('.content-block:has(> ol)');
+  box.querySelector(':scope > .list-footer select').value='ul';
+  atEnd(items('ol')[1]);key(items('ol')[1],'Tab');
+  assert(model.html.includes('First number<ul><li>Second number') && document.activeElement.textContent.includes('Second number'),'Tab indents as the selected nested list type');
+  key(document.activeElement,'Tab',{shiftKey:true});
+  assert(!model.html.includes('First number<ul>'),'Shift + Tab restores the parent level');
+  const last=items('ol').at(-1);
+  click('Move item up',last.parentElement);
+  assert(items('ol')[2].textContent==='Fourth number','A single list item can move up');
+  click('Remove item',items('ol')[2].parentElement);
+  assert(!model.html.includes('Fourth number') && model.html.includes('<p>Before</p>') && model.html.includes('<p>After</p>'),'Removing an item preserves the whole list and neighboring blocks');
+  click('Undo');
+  assert(model.html.includes('Fourth number'),'Structural deletion is undoable');
+  const active=items('ol')[0];atEnd(active);key(active,'Escape');
+  assert(document.activeElement.textContent==='+ Add list item','Escape exits list editing to native keyboard navigation');
+  if(location.search.includes('layout=1')) {
+    const frame=document.createElement('iframe');
+    const loaded=new Promise(resolve=>frame.addEventListener('load',resolve,{once:true}));
+    frame.width='1440';frame.height='800';frame.src='/research.html';document.body.append(frame);
+    await loaded;
+    const doc=frame.contentDocument;
+    await doc.fonts.ready;
+    const grid=doc.querySelector('.highlight-grid');
+    const originals=[...grid.children].map(card=>card.cloneNode(true));
+    assert(originals.length===3,'Visual fixture uses all three historical Research articles');
+    function layout(count,width,stress=false) {
+      frame.width=width;
+      const cards=originals.slice(0,count).map(card=>card.cloneNode(true));
+      if(stress) {
+        const missing=cards[1].querySelector('.highlight-summary');
+        const placeholder=doc.createElement('span');
+        placeholder.className='highlight-summary';
+        missing.replaceWith(placeholder);
+        const headline=cards[0].querySelector('strong');
+        headline.textContent=headline.textContent.repeat(4);
+      }
+      grid.replaceChildren(...cards);
+      for(const card of cards) {
+        const summary=card.querySelector('p.highlight-summary');
+        if(!summary) continue;
+        const metrics=doc.defaultView.getComputedStyle(summary);
+        const height=summary.getBoundingClientRect().height;
+        if(metrics.webkitLineClamp!=='3' || height>3*parseFloat(metrics.lineHeight)+.25 ||
+          summary.getBoundingClientRect().bottom>card.querySelector('small').getBoundingClientRect().top+.25) return false;
+      }
+      if(doc.documentElement.scrollWidth>width) return false;
+      const baseline=new Map();
+      return cards.every(card=>{
+        const rect=card.getBoundingClientRect();
+        const row=Math.round(rect.top);
+        const summary=Math.round(card.querySelector('.highlight-summary').getBoundingClientRect().top);
+        const date=Math.round(card.querySelector('small').getBoundingClientRect().top);
+        const data=JSON.stringify([Math.round(rect.height),summary,date]);
+        if(!baseline.has(row)) baseline.set(row,data);
+        return baseline.get(row)===data;
+      });
+    }
+    for(const count of [1,2,3]) {
+      assert([320,375,390,430,768,1024,1440].every(width=>layout(count,width)),count+' historical highlights align and clamp at seven widths');
+    }
+    assert([390,768,1440].every(width=>layout(3,width,true)),'No summary and a very long title preserve card alignment');
+    frame.remove();
+  }
+  report.textContent='PASS · '+checks.length+' checks\n'+checks.join('\n');
+} catch(error) {
+  report.textContent='FAIL · '+error.message+'\n'+checks.join('\n')+'\n'+model.html;
+}
+</script></html>
